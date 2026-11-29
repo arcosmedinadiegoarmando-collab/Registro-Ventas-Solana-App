@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Pasaporte Viajero, primera escapada, reconocimiento digital">
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop offset="0" stop-color="#002B55"/><stop offset="0.55" stop-color="#087D96"/><stop offset="1" stop-color="#20B7B1"/></linearGradient>
+  <linearGradient id="ticket" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF9F9"/></linearGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#sky)"/>
+<circle cx="825" cy="230" r="165" fill="#F5C852" opacity=".95"/>
+<path d="M0 730 Q210 600 400 718 T1024 695 L1024 1024 L0 1024Z" fill="#063F67" opacity=".6"/>
+<path d="M0 795 Q310 705 535 800 T1024 772 L1024 1024 L0 1024Z" fill="#042D52"/>
+<g transform="translate(140 165) rotate(-7 372 340)">
+  <rect width="745" height="676" rx="42" fill="#05253E" opacity=".25" transform="translate(14 19)"/>
+  <rect width="745" height="676" rx="42" fill="url(#ticket)"/>
+  <path d="M0 130 H745" stroke="#C9DFE2" stroke-width="3"/>
+  <path d="M0 515 H745" stroke="#C9DFE2" stroke-width="3" stroke-dasharray="18 12"/>
+  <text x="54" y="76" fill="#007D86" font-size="28" font-weight="700" font-family="Arial,sans-serif" letter-spacing="5">SOMOS VIAJEROS MEX</text>
+  <circle cx="610" cy="67" r="22" fill="#F6BA3E"/>
+  <text x="54" y="205" fill="#103753" font-family="Arial,sans-serif" font-size="76" font-weight="800">PASAPORTE</text>
+  <text x="54" y="280" fill="#103753" font-family="Arial,sans-serif" font-size="76" font-weight="800">VIAJERO</text>
+  <text x="54" y="345" fill="#007D86" font-family="Arial,sans-serif" font-size="32" font-weight="600" letter-spacing="4">PRIMERA ESCAPADA</text>
+  <path d="M82 440 Q315 365 550 430" stroke="#63C8C3" stroke-width="8" fill="none" stroke-dasharray="9 18"/>
+  <g transform="translate(525 390) rotate(28)"><path d="M0 0 L105 23 L0 45 L20 25 Z" fill="#EA8B35"/><path d="M20 25 L55 52 L50 19" fill="#D77528"/></g>
+  <text x="54" y="580" font-size="26" font-family="Arial,sans-serif" fill="#3A6172" font-weight="600">RECONOCIMIENTO DIGITAL</text>
+  <text x="54" y="625" font-size="20" font-family="Arial,sans-serif" fill="#517682">EDICIÓN DEVNET · 2026</text>
+  <g transform="translate(598 555)" fill="none" stroke="#007D86" stroke-width="8"><circle cx="25" cy="25" r="25"/><path d="M25 -7 V56 M-7 25 H56"/></g>
+</g>
+</svg>
