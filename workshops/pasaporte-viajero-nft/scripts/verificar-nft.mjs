@@ -1,0 +1,24 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { fetchAsset, mplCore } from '@metaplex-foundation/mpl-core';
+import { publicKey } from '@metaplex-foundation/umi';
+const ruta = resolve('evidencias/resultado.json');
+if (!existsSync(ruta)) throw new Error('Falta evidencias/resultado.json. Ejecuta npm run nft:crear y comprueba que la operación haya terminado.');
+const esperado = JSON.parse(readFileSync(ruta,'utf8'));
+const umi = createUmi('https://api.devnet.solana.com').use(mplCore());
+const actual = await fetchAsset(umi, publicKey(esperado.asset));
+const ownerOk = String(actual.owner) === esperado.owner;
+const nameOk = String(actual.name) === esperado.proyecto;
+const uriOk = String(actual.uri) === esperado.metadata;
+console.log('METAPLEX CORE / SOLANA DEVNET');
+console.log('Asset:', esperado.asset);
+console.log('Propietario:', actual.owner, ownerOk ? '(correcto)' : '(distinto)');
+console.log('Nombre:', actual.name, nameOk ? '(correcto)' : '(distinto)');
+console.log('Metadata:', actual.uri, uriOk ? '(correcta)' : '(distinta)');
+console.log('Explorer:', esperado.assetExplorer);
+console.log('Transacción:', esperado.explorer);
+if (!ownerOk || !nameOk || !uriOk) {
+  console.error('REVISAR: los datos on-chain no coinciden con la evidencia guardada.');
+  process.exitCode = 1;
+} else console.log('VERIFICACIÓN APROBADA: el NFT existe en Devnet y pertenece a la wallet de práctica.');
