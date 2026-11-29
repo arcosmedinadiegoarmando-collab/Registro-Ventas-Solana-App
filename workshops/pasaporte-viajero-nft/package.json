@@ -1,0 +1,24 @@
+{
+  "name": "pasaporte-viajero-nft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NFT de practica con Metaplex Core para Solana Workshop Week 2026",
+  "scripts": {
+    "verificar:archivos": "node scripts/verificar-archivos.mjs",
+    "wallet:crear": "node scripts/wallet.mjs crear",
+    "wallet:direccion": "node scripts/wallet.mjs direccion",
+    "wallet:saldo": "node scripts/wallet.mjs saldo",
+    "nft:crear": "node scripts/crear-nft.mjs",
+    "nft:verificar": "node scripts/verificar-nft.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@metaplex-foundation/mpl-core": "^1.10.0",
+    "@metaplex-foundation/umi": "^1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "^1.6.0",
+    "@solana/web3.js": "^1.99.0"
+  }
+}
