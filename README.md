@@ -9,6 +9,16 @@ Hice las pruebas el **22 de noviembre de 2026**. Las operaciones de escritura fu
 **Programa desplegado:** [H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe](https://explorer.solana.com/address/H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe?cluster=devnet)  
 **Pruebas:** [Resultados en Devnet](./docs/EVIDENCIAS-DEVNET.md) · [Capturas](./evidencias/README.md) · [Guía para reproducir el proyecto](./docs/CERTIFICACION-ADVANCED-DIEGO.md)
 
+## Workshop Week — Pasaporte Viajero NFT
+
+Además del proyecto Advanced, preparé un proyecto separado para el **Taller 3: Metaplex Core**, llamado **Pasaporte Viajero NFT**. Contiene código para emitir un NFT en Solana Devnet, metadata, imagen, verificadores y guía de ejecución. **La emisión en Devnet está pendiente de realizarse con la wallet de prueba**; el código publicado no equivale por sí solo a un NFT emitido.
+
+- [Abrir el proyecto NFT y sus instrucciones](./workshops/pasaporte-viajero-nft/README.md)
+- [Ver código de emisión](./workshops/pasaporte-viajero-nft/scripts/crear-nft.mjs)
+- [Ver metadata](./workshops/pasaporte-viajero-nft/metadata/metadata.json)
+
+---
+
 ![Registro de Ventas · App — Solana, TypeScript y React](./images/banner-app.png)
 
 Frontend educativo desarrollado con **TypeScript y React** para interactuar con el programa [Registro de Ventas con PDAs](https://github.com/WayLearnLatam/Registro-Ventas-Solana-PDA) en **Solana Devnet**.
