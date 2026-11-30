@@ -64,9 +64,17 @@ La URL pública de este proyecto es:
 
 Formulario de Solana Workshop Week: <https://airtable.com/appqcPkgPHDB6fyz7/pag7ZGotnrKpFosfc/form>
 
+## Resultado comprobado de la emisión
+
+El 29 de noviembre de 2026 emití un NFT individual de prueba en Solana Devnet. Comprobé su nombre, propietario y URI de metadata mediante el comando `npm run nft:verificar`, que devolvió **VERIFICACIÓN APROBADA**.
+
+- **Activo:** [BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw](https://core.metaplex.com/explorer/BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw?env=devnet).
+- **Transacción:** [Consultar en Solana Explorer](https://explorer.solana.com/tx/2r5yWvfmz7HtnmTKPTG7Yk34RWdZLo3WZ2Qt3JdMEc5twEuFt6F4ShXeKa3Ut4nDcDuBBRY2eNq7pXPAfrVVJ8kc?cluster=devnet).
+- **Evidencias:** [detalle de la comprobación](./evidencias/README.md) y [resultado.json](./evidencias/resultado.json).
+
 ## Límite de la versión de práctica
 
-Este proyecto **no usa la wallet Phantom del navegador**. Genera una wallet local de prueba para evitar el bloqueo de firmas que ocurrió con Codespaces. Tampoco reutiliza ni modifica el programa Rust del Advanced Bootcamp. No incluye una colección ni un sistema automático de puntos. Es un MVP del Taller 3 con la creación y comprobación de un NFT individual, pendiente de la prueba de emisión real.
+Este proyecto **no usa la wallet Phantom del navegador**. Genera una wallet local de prueba para evitar el bloqueo de firmas que ocurrió con Codespaces. Tampoco reutiliza ni modifica el programa Rust del Advanced Bootcamp. No incluye una colección ni un sistema automático de puntos. Es un MVP del Taller 3 con la creación y comprobación de un NFT individual, emitido y verificado en Solana Devnet.
 
 **No confundas** el Program ID del Advanced (H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe) con la dirección del NFT: el NFT tendrá una dirección *Asset* nueva que solo conoceremos después de emitirlo.
 
