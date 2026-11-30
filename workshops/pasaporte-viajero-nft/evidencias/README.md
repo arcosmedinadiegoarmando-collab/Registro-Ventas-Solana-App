@@ -1,26 +1,22 @@
-# Evidencia de emisión del NFT en Solana Devnet
+# Evidencias de emisión — Pasaporte Viajero NFT
 
-**Resultado: emisión realizada y verificación aprobada.** El NFT «Pasaporte Viajero - Primera Escapada» fue emitido el 29 de noviembre de 2026 a las 22:38, hora de Ciudad de México (2026-11-30T04:38:24.111Z).
+**NFT emitido y verificado en Solana Devnet.** La emisión fue realizada el 29 de noviembre de 2026 a las 22:38, hora de Ciudad de México.
 
-| Dato | Valor |
-| --- | --- |
-| Red | Solana Devnet |
-| Activo NFT (Asset) | `BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw` |
-| Propietario de práctica | `Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD` |
-| Proyecto | Pasaporte Viajero - Primera Escapada |
-| Metadata | [metadata.json](../metadata/metadata.json) |
-| Resultado de emisión | [resultado.json](./resultado.json) |
-| Comprobación del NFT | [Metaplex Explorer](https://core.metaplex.com/explorer/BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw?env=devnet) |
-| Transacción | [Solana Explorer](https://explorer.solana.com/tx/2r5yWvfmz7HtnmTKPTG7Yk34RWdZLo3WZ2Qt3JdMEc5twEuFt6F4ShXeKa3Ut4nDcDuBBRY2eNq7pXPAfrVVJ8kc?cluster=devnet) |
+La transacción finalizó correctamente y la verificación de `npm run nft:verificar` confirmó que el activo existe en Devnet y coincide con el nombre, propietario y URI de metadata esperados.
 
-## Prueba realizada
+## Comprobaciones verificables
 
-1. Se comprobó el acceso público a los metadatos y a la imagen del NFT.
-2. Se generó una wallet local de práctica y se recibió SOL de Devnet.
-3. Se ejecutó `npm run nft:crear`; la transacción fue confirmada y se escribió `resultado.json` con la dirección del Asset, firma y propietario.
-4. La primera lectura inmediata devolvió `AccountNotFoundError`. Se repitió **solo la lectura** mediante `npm run nft:verificar`, sin emitir un segundo NFT.
-5. El verificador mostró **«VERIFICACIÓN APROBADA: el NFT existe en Devnet y pertenece a la wallet de práctica»**. También comprobó el nombre, el propietario y la URI pública de la metadata.
+- [NFT e imagen en Metaplex Core Explorer](https://core.metaplex.com/explorer/BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw?env=devnet)
+- [Transacción con estado Success y Finalized en Solana Explorer](https://explorer.solana.com/tx/2r5yWvfmz7HtnmTKPTG7Yk34RWdZLo3WZ2Qt3JdMEc5twEuFt6F4ShXeKa3Ut4nDcDuBBRY2eNq7pXPAfrVVJ8kc?cluster=devnet)
+- [Datos de la emisión: resultado.json](./resultado.json)
+- [Código de verificación](../scripts/verificar-nft.mjs)
 
-Las capturas de la terminal fueron revisadas durante la sesión. El archivo público `resultado.json` y los exploradores permiten comprobar la operación sin compartir secretos.
+## Las tres capturas de pantalla
 
-**Alcance:** NFT individual emitido con Metaplex Core; no es una colección, reserva, método de pago ni programa comercial de recompensas.
+1. `01_nft_metaplex.png`: vista del NFT y su imagen en Metaplex Core Explorer.
+2. `02_transaccion_finalizada.png`: resumen de Solana Explorer con estado `Success` y confirmación `Finalized`.
+3. `03_verificacion_codespaces.png`: terminal de Codespaces con `VERIFICACIÓN APROBADA`.
+
+Las tres capturas **ya se incluyeron en el paquete ZIP de entrega preparado en la conversación**. Para que también se vean aquí en GitHub, hay que subir esos tres archivos PNG a esta carpeta desde **Add file → Upload files**. El archivo `resultado.json` y los enlaces anteriores ya están publicados y permiten revisar la emisión sin las capturas.
+
+No se incluyeron claves privadas ni frases de recuperación. El NFT es una demostración educativa en Devnet y no representa una reserva ni una operación comercial.
