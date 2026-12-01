@@ -9,6 +9,16 @@ Hice las pruebas el **22 de noviembre de 2026**. Las operaciones de escritura fu
 **Programa desplegado:** [H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe](https://explorer.solana.com/address/H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe?cluster=devnet)  
 **Pruebas:** [Resultados en Devnet](./docs/EVIDENCIAS-DEVNET.md) · [Capturas](./evidencias/README.md) · [Guía para reproducir el proyecto](./docs/CERTIFICACION-ADVANCED-DIEGO.md)
 
+## Workshop Week — Viajeros Points
+
+Preparé el ejercicio del **Taller 2: Tokens SPL** para crear y transferir puntos de prueba en Solana Devnet. **El código está publicado, pero la emisión todavía debe ejecutarse y verificarse.**
+
+- [Proyecto Viajeros Points (SPL)](./workshops/viajeros-points-spl/README.md)
+- [Código para crear y transferir tokens](./workshops/viajeros-points-spl/scripts/emitir.mjs)
+- [Verificador de saldos](./workshops/viajeros-points-spl/scripts/verificar.mjs)
+
+---
+
 ## Workshop Week — Pasaporte Viajero NFT
 
 Además del proyecto Advanced, preparé un proyecto separado para el **Taller 3: Metaplex Core**, llamado **Pasaporte Viajero NFT**. Contiene código para emitir un NFT en Solana Devnet, metadata, imagen, verificadores y guía de ejecución. **La emisión en Devnet está pendiente de realizarse con la wallet de prueba**; el código publicado no equivale por sí solo a un NFT emitido.
