@@ -1,14 +1,14 @@
 import { existsSync } from 'node:fs';
 import { PublicKey, Connection } from '@solana/web3.js';
 import { mintV2, fetchTreeConfigFromSeeds, findLeafAssetIdPda } from '@metaplex-foundation/mpl-bubblegum';
-import { none } from '@metaplex-foundation/umi';
+import { none, publicKey } from '@metaplex-foundation/umi';
 import { preparar, RPC, TREE_STATE, RESULT, NAME, URI, load, save, firmaString } from './comun.mjs';
 if(existsSync(RESULT)){console.log('Ya existe evidencias/resultado.json. No se emitió otro cNFT.');console.log('Ejecuta: npm run cnft:verificar');process.exit(0);}
 if(!existsSync(TREE_STATE))throw new Error('Primero crea el árbol: npm run arbol:crear');
 const estado=load(TREE_STATE);
 const umi=preparar();
 if(estado.autoridad!==String(umi.identity.publicKey))throw new Error('Wallet de práctica distinta a la creadora del árbol.');
-const tree=umi.publicKey(estado.arbol);
+const tree=publicKey(estado.arbol);
 const config=await fetchTreeConfigFromSeeds(umi,{merkleTree:tree});
 const minted=Number(config.numMinted);
 if(!Number.isSafeInteger(minted)||minted!==0) throw new Error('El árbol ya tiene '+String(config.numMinted)+' emisiones. No se emitirá otro para evitar duplicados.');
