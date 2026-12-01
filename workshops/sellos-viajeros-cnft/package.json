@@ -1,0 +1,21 @@
+{
+  "name": "sellos-viajeros-cnft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "cNFT de practica Bubblegum V2 en Solana Devnet",
+  "scripts": {
+    "arbol:crear": "node scripts/crear-arbol.mjs",
+    "cnft:emitir": "node scripts/emitir-cnft.mjs",
+    "cnft:verificar": "node scripts/verificar-cnft.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@metaplex-foundation/mpl-bubblegum": "^5.0.0",
+    "@metaplex-foundation/umi": "^1.4.0",
+    "@metaplex-foundation/umi-bundle-defaults": "^1.4.0",
+    "@solana/web3.js": "^1.99.0"
+  }
+}
