@@ -1,11 +1,12 @@
 import { existsSync } from 'node:fs';
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection } from '@solana/web3.js';
+import { publicKey } from '@metaplex-foundation/umi';
 import { fetchTreeConfigFromSeeds, findLeafAssetIdPda } from '@metaplex-foundation/mpl-bubblegum';
 import { preparar, RESULT, RPC, NAME, URI, load, save } from './comun.mjs';
 if(!existsSync(RESULT))throw new Error('Aún no hay evidencia de emisión. Ejecuta npm run cnft:emitir.');
 const d=load(RESULT);
 const umi=preparar();
-const tree=umi.publicKey(d.arbol);
+const tree=publicKey(d.arbol);
 const conf=await fetchTreeConfigFromSeeds(umi,{merkleTree:tree});
 const minted=Number(conf.numMinted);
 const [derived]=findLeafAssetIdPda(umi,{merkleTree:tree,leafIndex:0});
