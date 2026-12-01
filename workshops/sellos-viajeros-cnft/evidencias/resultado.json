@@ -1,0 +1,15 @@
+{
+  "proyecto": "Sello Viajero - Demo 01",
+  "red": "devnet",
+  "tecnologia": "Bubblegum V2",
+  "arbol": "9236YZGpJ2Rtnkhfg4wZNxLaKNCQ4Fwem2rt5khYeAdZ",
+  "asset": "DgunmNaK9tNx4USSkTaRDU235bMQLiMxcK6MiKUJV1g",
+  "leafIndex": 0,
+  "propietario": "Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD",
+  "metadata": "https://raw.githubusercontent.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/main/workshops/sellos-viajeros-cnft/metadata/sello.json",
+  "firmaMint": "5KRWcsQuJa4yzckSvPveWQ2nNt4btspA6JS659Fn5rPZw6vfRHpiRgz9QrdFvPUotqLRc42iVx2RXc9W7cuFpP7Z",
+  "explorerMint": "https://explorer.solana.com/tx/5KRWcsQuJa4yzckSvPveWQ2nNt4btspA6JS659Fn5rPZw6vfRHpiRgz9QrdFvPUotqLRc42iVx2RXc9W7cuFpP7Z?cluster=devnet",
+  "explorerArbol": "https://explorer.solana.com/address/9236YZGpJ2Rtnkhfg4wZNxLaKNCQ4Fwem2rt5khYeAdZ?cluster=devnet",
+  "fechaUTC": "2026-12-01T21:53:41.464Z",
+  "nota": "Identificador derivado de árbol nuevo e índice 0. Confirmar vía DAS antes de declarar consulta integral."
+}
