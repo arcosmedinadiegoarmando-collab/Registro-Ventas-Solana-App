@@ -1,0 +1,28 @@
+import { existsSync } from 'node:fs';
+import { PublicKey, Connection } from '@solana/web3.js';
+import { mintV2, fetchTreeConfigFromSeeds, findLeafAssetIdPda } from '@metaplex-foundation/mpl-bubblegum';
+import { none } from '@metaplex-foundation/umi';
+import { preparar, RPC, TREE_STATE, RESULT, NAME, URI, load, save, firmaString } from './comun.mjs';
+if(existsSync(RESULT)){console.log('Ya existe evidencias/resultado.json. No se emitió otro cNFT.');console.log('Ejecuta: npm run cnft:verificar');process.exit(0);}
+if(!existsSync(TREE_STATE))throw new Error('Primero crea el árbol: npm run arbol:crear');
+const estado=load(TREE_STATE);
+const umi=preparar();
+if(estado.autoridad!==String(umi.identity.publicKey))throw new Error('Wallet de práctica distinta a la creadora del árbol.');
+const tree=umi.publicKey(estado.arbol);
+const config=await fetchTreeConfigFromSeeds(umi,{merkleTree:tree});
+const minted=Number(config.numMinted);
+if(!Number.isSafeInteger(minted)||minted!==0) throw new Error('El árbol ya tiene '+String(config.numMinted)+' emisiones. No se emitirá otro para evitar duplicados.');
+const meta=await fetch(URI,{signal:AbortSignal.timeout(20000)});
+if(!meta.ok)throw new Error('Metadata pública no disponible: HTTP '+meta.status);
+const json=await meta.json();
+if(json.name!==NAME || !json.image?.startsWith('https://'))throw new Error('Metadata inesperada. Se canceló antes de emitir.');
+console.log('Emitiendo cNFT de prueba en Bubblegum V2...');
+const tx=await mintV2(umi,{merkleTree:tree,leafOwner:umi.identity.publicKey,metadata:{name:NAME,uri:URI,sellerFeeBasisPoints:0,collection:none(),creators:[]}}).sendAndConfirm(umi);
+const firma=firmaString(tx.signature);
+const [asset] = findLeafAssetIdPda(umi,{merkleTree:tree,leafIndex:0});
+save(RESULT,{proyecto:NAME,red:'devnet',tecnologia:'Bubblegum V2',arbol:estado.arbol,asset:String(asset),leafIndex:0,propietario:String(umi.identity.publicKey),metadata:URI,firmaMint:firma,explorerMint:'https://explorer.solana.com/tx/'+firma+'?cluster=devnet',explorerArbol:'https://explorer.solana.com/address/'+estado.arbol+'?cluster=devnet',fechaUTC:new Date().toISOString(),nota:'Identificador derivado de árbol nuevo e índice 0. Confirmar vía DAS antes de declarar consulta integral.'});
+console.log('cNFT EMITIDO: transacción confirmada por el script.');
+console.log('Asset ID derivado:',String(asset));
+console.log('Firma:',firma);
+console.log('Explorador:', 'https://explorer.solana.com/tx/'+firma+'?cluster=devnet');
+console.log('Comprueba: npm run cnft:verificar');
