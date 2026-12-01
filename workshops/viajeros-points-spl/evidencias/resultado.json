@@ -1,0 +1,21 @@
+{
+  "proyecto": "Viajeros Points - SPL Token",
+  "red": "devnet",
+  "tecnologia": "SPL Token clásico",
+  "simbolo": "VPOINT",
+  "decimales": 0,
+  "mint": "DZQxZZUkBE4gaw9Ukj5MkqHMG1p9r1fZnk4hBWzpYegv",
+  "autoridad": "Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD",
+  "destinatario": "9S8pnBbBwr8k5X4wDA6AowcJCcp48LYh92r8cr2wrEPZ",
+  "cuentaOrigen": "3RnvFuLxNn9aoRQASzVBSjStkK8GprF69P54ifmQaUBx",
+  "cuentaDestino": "GoQ4VntvbKPiYKoFLkhiGbhJ6UVvg3WdZvtzuu5qhbbS",
+  "cantidadTotal": 100,
+  "saldoOrigen": 75,
+  "saldoDestinatario": 25,
+  "firmaEmision": "4HFLZymJgTzNkDiYf1xP48FB5ty6Wv6BuhxoFuSx9ig3iVdLeybZQMvrz6jVwd755XvufhLeegRy7svL5vxEsRVP",
+  "firmaTransferencia": "5bmwQCihhu81zRhuqHxVCZQKudSd29qPGV4Gbc6eiCaPwh2g6aK6XUrZpbXWqaixwVRG8o1yD7A1AaK4NVX8RJAg",
+  "explorerMint": "https://explorer.solana.com/address/DZQxZZUkBE4gaw9Ukj5MkqHMG1p9r1fZnk4hBWzpYegv?cluster=devnet",
+  "explorerTransferencia": "https://explorer.solana.com/tx/5bmwQCihhu81zRhuqHxVCZQKudSd29qPGV4Gbc6eiCaPwh2g6aK6XUrZpbXWqaixwVRG8o1yD7A1AaK4NVX8RJAg?cluster=devnet",
+  "fechaUTC": "2026-12-01T21:29:57.564Z",
+  "nota": "Prueba de transferencia de 25 puntos. Sin integración automática a ventas ni valor económico."
+}
