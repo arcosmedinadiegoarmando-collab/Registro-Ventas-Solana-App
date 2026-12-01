@@ -19,6 +19,10 @@ Preparé el ejercicio del **Taller 2: Tokens SPL** para crear y transferir punto
 
 ---
 
+### Taller 2: Viajeros Points (Tokens SPL)
+
+Preparé la carpeta [Viajeros Points](./workshops/viajeros-points-spl/README.md) para una demostración de creación, emisión y transferencia de tokens SPL en Devnet. **Las operaciones aún no están verificadas on-chain**; el código se debe ejecutar desde Codespaces y guardar las firmas reales antes de presentarlo a evaluación. Esta primera versión no está conectada automáticamente con las ventas del contrato Advanced.
+
 ## Workshop Week — Pasaporte Viajero NFT
 
 Además del proyecto Advanced, preparé un proyecto separado para el **Taller 3: Metaplex Core**, llamado **Pasaporte Viajero NFT**. Contiene código para emitir un NFT en Solana Devnet, metadata, imagen, verificadores y guía de ejecución. **La emisión en Devnet está pendiente de realizarse con la wallet de prueba**; el código publicado no equivale por sí solo a un NFT emitido.
