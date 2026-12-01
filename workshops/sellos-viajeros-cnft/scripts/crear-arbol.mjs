@@ -17,7 +17,8 @@ if(account) {
  const saldo=Number((await umi.rpc.getBalance(umi.identity.publicKey)).basisPoints)/1e9;
  console.log('Saldo Devnet:',saldo,'SOL');
  if(saldo<0.10) throw new Error('Necesitas por lo menos 0.10 SOL de práctica como margen para el árbol.');
- const respuesta=await createTreeV2(umi,{merkleTree:signer,maxDepth:3,maxBufferSize:8,public:false}).sendAndConfirm(umi);
+ const builder=await createTreeV2(umi,{merkleTree:signer,maxDepth:3,maxBufferSize:8,public:false});
+ const respuesta=await builder.sendAndConfirm(umi);
  const firma=firmaString(respuesta.signature);
  save(TREE_STATE,{red:'devnet',arbol:String(tree),autoridad:String(umi.identity.publicKey),maxDepth:3,maxBufferSize:8,capacidad:8,firmaCreacion:firma,fechaUTC:new Date().toISOString()});
  console.log('ÁRBOL BUBBLEGUM V2 CREADO EN DEVNET');
