@@ -19,6 +19,10 @@ Preparé el ejercicio del **Taller 2: Tokens SPL** para crear y transferir punto
 
 ---
 
+### Taller 4: Sellos Viajeros (cNFT Bubblegum V2)
+
+Preparé el proyecto [Sellos Viajeros](./workshops/sellos-viajeros-cnft/README.md) para crear un árbol Merkle Bubblegum V2 y emitir un NFT comprimido en Solana Devnet. **Todavía no se ejecutó el árbol ni se emitió el cNFT**; es necesario correr las pruebas en Codespaces y comprobar el resultado mediante transacción y DAS API antes de entregarlo a evaluación.
+
 ### Taller 2: Viajeros Points (Tokens SPL)
 
 Preparé la carpeta [Viajeros Points](./workshops/viajeros-points-spl/README.md) para una demostración de creación, emisión y transferencia de tokens SPL en Devnet. **Las operaciones aún no están verificadas on-chain**; el código se debe ejecutar desde Codespaces y guardar las firmas reales antes de presentarlo a evaluación. Esta primera versión no está conectada automáticamente con las ventas del contrato Advanced.
