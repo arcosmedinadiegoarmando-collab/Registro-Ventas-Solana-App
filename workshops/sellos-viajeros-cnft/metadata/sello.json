@@ -1,0 +1,30 @@
+{
+  "name": "Sello Viajero - Demo 01",
+  "symbol": "SVIAJE",
+  "description": "Reconocimiento de viaje comprimido para practicar Bubblegum V2 en Solana Devnet. No es un pasaje, una reserva ni un derecho comercial.",
+  "image": "https://raw.githubusercontent.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/main/workshops/pasaporte-viajero-nft/assets/pasaporte-viajero.svg",
+  "external_url": "https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/sellos-viajeros-cnft",
+  "attributes": [
+    {
+      "trait_type": "Tecnología",
+      "value": "Bubblegum V2"
+    },
+    {
+      "trait_type": "Red",
+      "value": "Devnet"
+    },
+    {
+      "trait_type": "Tipo",
+      "value": "NFT comprimido de práctica"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "https://raw.githubusercontent.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/main/workshops/pasaporte-viajero-nft/assets/pasaporte-viajero.svg",
+        "type": "image/svg+xml"
+      }
+    ]
+  }
+}
