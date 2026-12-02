@@ -23,16 +23,31 @@ if(minted<1||String(derived)!==d.asset||!val||val.err!==null){
 }
 console.log('COMPROBACIÓN ON-CHAIN: árbol con al menos un cNFT y Asset ID derivado correctamente.');
 if(val.confirmationStatus!=='finalized') console.log('La transacción aún no aparece como Finalized. Vuelve a ejecutar solo este verificador.');
-const url=process.env.DAS_RPC_URL;
+const url=process.env.DAS_RPC_URL?.trim();
 if(!url){
  console.log('DAS PENDIENTE: para comprobar nombre y propietario del cNFT necesitas un RPC Devnet con DAS API.');
  console.log('Más información en README.md. La lectura del árbol no sustituye getAsset.');
  process.exit(0);
 }
-if(!/^https:\/\//.test(url))throw new Error('DAS_RPC_URL debe ser HTTPS.');
+if(!/^https:\/\//.test(url))throw new Error('DAS_RPC_URL debe ser una URL HTTPS de Devnet.');
+if(!url.startsWith('https://devnet.helius-rpc.com/') && url.includes('helius-rpc.com')) {
+ throw new Error('La URL de Helius no corresponde a Devnet. Copia la URL Devnet desde el dashboard.');
+}
 const req=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getAsset',params:{id:d.asset}}),signal:AbortSignal.timeout(30000)});
-const j=await req.json();
-if(j.error||!j.result)throw new Error('El proveedor DAS no devolvió el cNFT: '+JSON.stringify(j.error??j));
+if(!req.ok){
+ if(req.status===401||req.status===403) {
+  throw new Error('HELIUS NO AUTORIZA LA CONSULTA ('+req.status+'). Revoca la clave compartida, genera una nueva desde API Keys y copia el RPC URL Devnet completo. No reemitas el cNFT.');
+ }
+ if(req.status===429)throw new Error('Helius ha limitado las solicitudes (429). Comprueba los límites o créditos de tu proyecto.');
+ throw new Error('Error HTTP '+req.status+' del proveedor DAS. No se modificó el NFT.');
+}
+let j;
+try { j=await req.json(); }
+catch { throw new Error('Helius respondió sin JSON válido. Comprueba la URL RPC Devnet; no se modificó el NFT.'); }
+if(j.error||!j.result) {
+ const code=j.error?.code??'sin código';
+ throw new Error('El proveedor DAS no encontró el activo o devolvió un error RPC ('+code+'). Comprueba el endpoint y la indexación; no reemitas el NFT.');
+}
 const a=j.result;
 const name=a.content?.metadata?.name??'';
 const owner=a.ownership?.owner??'';
