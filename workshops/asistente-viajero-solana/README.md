@@ -6,6 +6,18 @@
 **Solana Workshop Week — Proyecto de Diego Arcos**  
 **Entorno:** Solana Devnet · **Programa Anchor:** `H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe`
 
+## Capturas del proyecto
+
+**Consulta real de Solana Devnet**
+
+![Consulta real de Solana Devnet](./evidencias/01_consulta_rpc_devnet.png)
+
+**El modelo de IA responde mediante la herramienta Solana**
+
+![El modelo de IA responde mediante la herramienta Solana](./evidencias/03_respuesta_ia_herramienta.png)
+
+Consulta [todas las capturas y resultados](./evidencias/README.md). Estas imágenes documentan las pruebas y la interfaz; no sustituyen la comprobación de las transacciones ni implican la aprobación de WayLearn.
+
 ## Qué hace
 
 Una interfaz web de chat que consulta las cuentas públicas del negocio de prueba **Viajes Blink Demo** en Solana Devnet. Muestra los clientes, las ventas activas y los importes registrados en el programa Anchor utilizado en Advanced y en el Taller 5.
