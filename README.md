@@ -9,6 +9,24 @@ Hice las pruebas el **22 de noviembre de 2026**. Las operaciones de escritura fu
 **Programa desplegado:** [H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe](https://explorer.solana.com/address/H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe?cluster=devnet)  
 **Pruebas:** [Resultados en Devnet](./docs/EVIDENCIAS-DEVNET.md) · [Capturas](./evidencias/README.md) · [Guía para reproducir el proyecto](./docs/CERTIFICACION-ADVANCED-DIEGO.md)
 
+### Capturas verificables de Advanced
+
+Las pruebas originales están documentadas con **13 capturas PNG reales**, publicadas en la rama `main`. Las siguientes se pueden revisar directamente desde esta portada:
+
+**Validación del contrato: una venta con importe cero fue rechazada.**
+
+![Error MontoInvalido al registrar una venta de cero](./evidencias/09_venta_cero_rechazada.png)
+
+**Control de permisos: rechazo a una wallet sin autorización.**
+
+![Error NoOwner en una operación no autorizada](./evidencias/12_no_owner_rechazado.png)
+
+**Interfaz: lectura del registro y la venta desde Solana Devnet.**
+
+![Consulta de ventas en la aplicación web](./evidencias/13_frontend_consulta_devnet.png)
+
+[Ver las 13 capturas y su explicación](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/evidencias).
+
 ## Índice de entregas — Solana Workshop Week
 
 **Este repositorio es público y reúne los talleres en carpetas independientes.** Quien reciba el enlace general a este GitHub puede acceder a todos los proyectos. Para facilitar la evaluación, cada taller tiene enlace directo a su código, documentación, evidencias y dirección de referencia en Solana Devnet.
