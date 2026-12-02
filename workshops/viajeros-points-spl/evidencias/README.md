@@ -16,15 +16,23 @@
 | Emisión en Explorer | [Consultar transacción](https://explorer.solana.com/tx/4HFLZymJgTzNkDiYf1xP48FB5ty6Wv6BuhxoFuSx9ig3iVdLeybZQMvrz6jVwd755XvufhLeegRy7svL5vxEsRVP?cluster=devnet) |
 | Transferencia en Explorer | [Consultar transacción](https://explorer.solana.com/tx/5bmwQCihhu81zRhuqHxVCZQKudSd29qPGV4Gbc6eiCaPwh2g6aK6XUrZpbXWqaixwVRG8o1yD7A1AaK4NVX8RJAg?cluster=devnet) |
 
+## Vista previa de las capturas
+
+**Interfaz de Viajeros Points: 100 puntos de práctica emitidos en Solana Devnet.**
+
+![Interfaz de Viajeros Points: 100 puntos de práctica emitidos en Solana Devnet.](./01_interfaz_viajeros_points.png)
+
+La captura de la galería ya está publicada en GitHub. La emisión y transferencia se verifican por separado con `resultado.json` y las transacciones de Explorer.
+
 ## Comprobación
 
 El script de emisión creó un Mint en Devnet y dos cuentas asociadas de tokens. Se emitieron 100 tokens de prueba; se transfirieron 25 a una wallet receptora diferente. La lectura posterior contrastó el suministro y los saldos de origen y destino con la red.
 
-Se verificó el resultado desde Codespaces y se publicó el archivo `resultado.json` en GitHub. La captura de la terminal todavía no se ha subido a esta carpeta; las transacciones pueden consultarse mediante las firmas públicas anteriores.
+Se verificó el resultado desde Codespaces y se publicó el archivo `resultado.json` en GitHub. La captura de la interfaz visual ya está subida a esta carpeta. No hay una captura independiente de terminal en esta carpeta; la verificación de la emisión y transferencia se documenta mediante las firmas de las transacciones.
 
 **Alcance real:** esto comprueba el ciclo de emisión y transferencia de tokens SPL. El nombre «Viajeros Points» y el símbolo «VPOINT» son etiquetas en este ejercicio, no metadata registrada on-chain. No existe todavía integración automática con las ventas del programa Advanced ni un cashback comercial.
 
-## Capturas para incorporar en GitHub
+## Capturas publicadas
 
 Además de los comprobantes on-chain ya publicados, se seleccionaron estas **capturas originales de la ejecución y la interfaz** para facilitar la revisión del Taller 2 — Tokens SPL:
 
@@ -32,8 +40,8 @@ Además de los comprobantes on-chain ya publicados, se seleccionaron estas **cap
 | --- | --- |
 | `01_interfaz_viajeros_points.png` | Galería visual de Viajeros Points: 100 puntos emitidos. |
 
-**Estado de estas imágenes:** las capturas se prepararon en un paquete ZIP fuera de GitHub; **todavía necesitan subirse a esta carpeta**. Por eso esta sección enumera sus nombres, pero no muestra enlaces rotos ni afirma que las imágenes ya estén publicadas.
+**Estado de las imágenes:** ya se encuentran publicadas en esta carpeta de GitHub y aparecen a continuación.
 
-Para incorporarlas: entra en [esta carpeta de evidencias en la rama main](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/viajeros-points-spl/evidencias), selecciona **Add file → Upload files**, carga los PNG de este taller y confirma con **Commit changes** en la rama `main`. Después pueden insertarse como imágenes en este README con la sintaxis `![Descripción](./nombre-del-archivo.png)`.
+Los archivos PNG se pueden abrir o guardar individualmente desde GitHub.
 
 No subas capturas con API Keys, frases de recuperación, wallets privadas ni datos personales reales. La evidencia técnica principal se conserva en los archivos JSON y en las transacciones de Solana Explorer.
