@@ -32,6 +32,7 @@ export default function App() {
         <button className={vista === 'conexion' ? 'nav-item selected' : 'nav-item'} disabled={ocupado} onClick={() => setVista('conexion')}><Icono tipo="conexion" /> Conexión</button>
         <button className={vista === 'registro' ? 'nav-item selected' : 'nav-item'} disabled={ocupado || soloDia3} onClick={() => setVista('registro')}><Icono tipo="registro" /> Registro de ventas{soloDia3 && <small>Día 4</small>}</button>
       </nav>
+      <a className="project-gallery-link" href="/proyectos/" target="_blank" rel="noreferrer">✦ Ver mis proyectos Solana ↗</a>
       <div className="sidebar-bottom"><p>Aprende construyendo.</p><span>Datos de práctica · Solana Devnet</span><a href="https://github.com/WayLearnLatam" target="_blank" rel="noreferrer">Comunidad y recursos</a></div>
     </aside>
     <div className="main-area">
