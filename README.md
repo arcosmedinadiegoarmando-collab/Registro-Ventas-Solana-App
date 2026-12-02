@@ -9,47 +9,25 @@ Hice las pruebas el **22 de noviembre de 2026**. Las operaciones de escritura fu
 **Programa desplegado:** [H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe](https://explorer.solana.com/address/H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe?cluster=devnet)  
 **Pruebas:** [Resultados en Devnet](./docs/EVIDENCIAS-DEVNET.md) · [Capturas](./evidencias/README.md) · [Guía para reproducir el proyecto](./docs/CERTIFICACION-ADVANCED-DIEGO.md)
 
-## Workshop Week — Viajeros Points
+## Índice de entregas — Solana Workshop Week
 
-Preparé el ejercicio del **Taller 2: Tokens SPL** para crear y transferir puntos de prueba en Solana Devnet. **El código está publicado, pero la emisión todavía debe ejecutarse y verificarse.**
+**Este repositorio es público y reúne los talleres en carpetas independientes.** Quien reciba el enlace general a este GitHub puede acceder a todos los proyectos. Para facilitar la evaluación, cada taller tiene enlace directo a su código, documentación, evidencias y dirección de referencia en Solana Devnet.
 
-- [Proyecto Viajeros Points (SPL)](./workshops/viajeros-points-spl/README.md)
-- [Código para crear y transferir tokens](./workshops/viajeros-points-spl/scripts/emitir.mjs)
-- [Verificador de saldos](./workshops/viajeros-points-spl/scripts/verificar.mjs)
+| Taller | Carpeta del proyecto | Dirección de referencia Devnet | Estado comprobado |
+| --- | --- | --- | --- |
+| **1 · Solana Agent e IA aplicada** | [Asistente Viajero Solana](./workshops/asistente-viajero-solana/README.md) | `H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe` (programa consultado) | Interfaz y herramientas preparadas; **prueba con IA real pendiente** |
+| **2 · Tokens SPL** | [Viajeros Points](./workshops/viajeros-points-spl/README.md) | [Mint VPOINT](https://explorer.solana.com/address/DZQxZZUkBE4gaw9Ukj5MkqHMG1p9r1fZnk4hBWzpYegv?cluster=devnet) | 100 tokens emitidos y 25 transferidos, según [resultado.json](./workshops/viajeros-points-spl/evidencias/resultado.json) |
+| **3 · NFTs con Metaplex Core** | [Pasaporte Viajero NFT](./workshops/pasaporte-viajero-nft/README.md) | [Dirección del NFT](https://core.metaplex.com/explorer/BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw?env=devnet) | NFT creado y comprobado, según [resultado.json](./workshops/pasaporte-viajero-nft/evidencias/resultado.json) |
+| **4 · cNFTs Bubblegum V2** | [Sellos Viajeros](./workshops/sellos-viajeros-cnft/README.md) | [Asset ID cNFT](https://explorer.solana.com/address/9236YZGpJ2Rtnkhfg4wZNxLaKNCQ4Fwem2rt5khYeAdZ?cluster=devnet) / [Árbol Merkle](./workshops/sellos-viajeros-cnft/evidencias/arbol.json) | Árbol y emisión confirmados; [comprobante](./workshops/sellos-viajeros-cnft/evidencias/resultado.json) y verificación DAS documentada |
+| **5 · Solana Actions y Blinks** | [Viajes Blink Demo](./workshops/venta-rapida-blink/README.md) | [Program ID](https://explorer.solana.com/address/H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe?cluster=devnet) | GET y POST, firma y venta B0001 on-chain verificados en [resultado.json](./workshops/venta-rapida-blink/evidencias/resultado.json). **No es un Blink público permanente** |
 
----
+Para los talleres 2–4, la dirección relevante es el **mint**, el **NFT Asset ID** o el **cNFT Asset ID/árbol**, respectivamente; **no hay un `declare_id!` propio**, porque no se desarrolló un programa Anchor personalizado para cada uno. El Taller 5 reutiliza el programa propio de Advanced.
 
-## Galería visual para usuarios
+### Galería visual de los talleres
 
-Los cinco talleres tienen una entrada en la [galería visual](./public/proyectos/index.html): **Asistente Viajero (Agente e IA, pendiente de prueba)**, **Viajeros Points (SPL)**, **Pasaporte Viajero (Metaplex Core)**, **Sellos Viajeros (Bubblegum V2)** y **Viajes Blink Demo (Actions)**. Los cuatro últimos cuentan con evidencias en Devnet. El agente se presenta expresamente como pendiente de verificar.
+La [galería visual](./public/proyectos/index.html) permite explorar los proyectos 2–5 con resultados e identificadores verificables en Devnet. Abre la app en Cuddly Fiesta con `npm run dev` y el puerto **5173**, y añade `/proyectos/index.html` al enlace. La aplicación principal también tiene una opción llamada **Ver mis proyectos Solana**.
 
-**Abrirla desde Cuddly Fiesta:** en una terminal, desde la raíz del repositorio, ejecuta `npm run dev` y utiliza la pestaña **PUERTOS → 5173 → Abrir en navegador**. Añade `/proyectos/index.html` al final de la dirección. La página incluye un menú para elegir cada proyecto. La interfaz principal del registro de ventas también tiene un enlace llamado **Ver mis proyectos Solana**.
-
-**Alcance:** las vistas de la galería no emiten tokens, no crean NFT ni firman transacciones en el navegador. El Taller 1 dispone también de una [interfaz de chat independiente](./workshops/asistente-viajero-solana/README.md) en Codespaces (puerto 8788) que requiere conexión a un modelo de IA para completar la evaluación. El código de cada proyecto y sus comprobantes siguen disponibles en sus carpetas independientes.
-
-### Taller 1: Asistente Viajero Solana (Agentes e IA aplicada)
-
-Implementé una herramienta de consulta RPC para leer los clientes y ventas del negocio de prueba en Solana Devnet, además de un agente conversacional compatible con modelos de IA que permiten invocar herramientas. **Pendiente de ejecutar en Codespaces y de probar con un modelo real.** [Ver el proyecto](./workshops/asistente-viajero-solana/README.md).
-
-### Taller 5: Venta Rápida (Solana Actions y Blinks)
-
-Preparé el proyecto [Venta Rápida — Viajes Blink Demo](./workshops/venta-rapida-blink/README.md). Incluye una API HTTP con GET, POST, OPTIONS y `actions.json` para preparar una transacción `registrar_venta` contra el programa Advanced. **Falta ejecutar la prueba completa de firma y registro on-chain** en Codespaces; no se trata todavía de un Blink público y permanente.
-
-### Taller 4: Sellos Viajeros (cNFT Bubblegum V2)
-
-Preparé el proyecto [Sellos Viajeros](./workshops/sellos-viajeros-cnft/README.md) para crear un árbol Merkle Bubblegum V2 y emitir un NFT comprimido en Solana Devnet. **Todavía no se ejecutó el árbol ni se emitió el cNFT**; es necesario correr las pruebas en Codespaces y comprobar el resultado mediante transacción y DAS API antes de entregarlo a evaluación.
-
-### Taller 2: Viajeros Points (Tokens SPL)
-
-Preparé la carpeta [Viajeros Points](./workshops/viajeros-points-spl/README.md) para una demostración de creación, emisión y transferencia de tokens SPL en Devnet. **Las operaciones aún no están verificadas on-chain**; el código se debe ejecutar desde Codespaces y guardar las firmas reales antes de presentarlo a evaluación. Esta primera versión no está conectada automáticamente con las ventas del contrato Advanced.
-
-## Workshop Week — Pasaporte Viajero NFT
-
-Además del proyecto Advanced, preparé un proyecto separado para el **Taller 3: Metaplex Core**, llamado **Pasaporte Viajero NFT**. Contiene código para emitir un NFT en Solana Devnet, metadata, imagen, verificadores y guía de ejecución. **La emisión en Devnet está pendiente de realizarse con la wallet de prueba**; el código publicado no equivale por sí solo a un NFT emitido.
-
-- [Abrir el proyecto NFT y sus instrucciones](./workshops/pasaporte-viajero-nft/README.md)
-- [Ver código de emisión](./workshops/pasaporte-viajero-nft/scripts/crear-nft.mjs)
-- [Ver metadata](./workshops/pasaporte-viajero-nft/metadata/metadata.json)
+El Taller 1 cuenta además con una [interfaz de chat](./workshops/asistente-viajero-solana/README.md) en el puerto **8788**. La consulta RPC y la conexión a un modelo de IA son pruebas separadas; la segunda aún requiere verificación. Estas interfaces son prototipos educativos y de consulta; **no procesan compras reales**.
 
 ---
 
