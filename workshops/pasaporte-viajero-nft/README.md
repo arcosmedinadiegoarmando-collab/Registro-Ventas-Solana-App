@@ -1,5 +1,8 @@
 # Pasaporte Viajero NFT
 
+**Evidencias técnicas y capturas:** [revisar comprobantes y relación de imágenes](./evidencias/README.md). Las transacciones y resultados JSON ya son públicos; las capturas adicionales se incorporan a GitHub al subir los archivos PNG reales indicados en esa carpeta.
+
+
 **Solana Workshop Week 2026 · Taller 3: Metaplex Core**  
 **Autor:** Diego Armando Arcos Medina  
 **Red:** Solana Devnet (sin SOL real)
