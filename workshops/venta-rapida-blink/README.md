@@ -4,6 +4,12 @@
 **Autor:** Diego Armando Arcos Medina  
 **Red:** Solana Devnet
 
+## Interfaz visual del proyecto
+
+Este ejercicio también cuenta con una [pantalla de presentación visual](../../public/proyectos/index.html) dentro de la galería Solana de Somos Viajeros Mex. La vista correspondiente al proyecto se selecciona en el menú o desde la ruta `/proyectos/index.html#blink` al ejecutar la aplicación principal en Codespaces (puerto 5173).
+
+La página permite explorar sus resultados y abrir pruebas en Solana Explorer. **Es una interfaz de consulta, no una aplicación que emita nuevos activos o firme transacciones.**
+
 ## Qué desarrollé
 
 Una API compatible con la especificación de **Solana Actions** para registrar una venta sin llenar un formulario: el GET describe la operación y el POST devuelve una transacción sin firmar. La acción reutiliza el programa Anchor que desplegué durante el Advanced, mediante la instrucción `registrar_venta`.
