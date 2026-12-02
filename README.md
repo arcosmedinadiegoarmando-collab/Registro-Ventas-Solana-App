@@ -1,5 +1,7 @@
 # Registro de Ventas Solana — Viajes Demo Diego
 
+**Rama para revisar este proyecto:** [main](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main). Las ramas antiguas de certificación no incluyen necesariamente los talleres añadidos después; para todas las entregas utiliza la rama `main`.
+
 Este es mi proyecto final del **Solana Engineering Track: Advanced**. Partí del ejercicio de registro de ventas de WayLearn y lo adapté para trabajar con un programa propio desplegado en **Solana Devnet**.
 
 La aplicación permite consultar un negocio, dar de alta clientes, registrar ventas, corregir importes y realizar devoluciones. Para la certificación añadí al contrato Rust una validación que **rechaza los importes iguales a cero**, tanto al crear una venta como al modificarla. También probé los permisos del propietario y la baja de clientes con y sin ventas activas.
