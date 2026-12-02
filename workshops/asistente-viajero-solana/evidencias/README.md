@@ -1,9 +1,13 @@
 # Evidencias — Taller 1 Solana Agent e IA aplicada
 
-**Estado:** implementación disponible; falta ejecutar la prueba en Codespaces y conectar un modelo de IA con capacidad tool use. El código aún no equivale a una certificación.
+**Estado: pendiente de probar en Codespaces y conectar un modelo real.** La interfaz web y la herramienta de lectura RPC ya están publicadas en GitHub; todavía no se ha mostrado una invocación exitosa de IA mediante herramientas. No presentar este taller como acreditado hasta completar las pruebas.
 
-El comando npm run agente:probar lee directamente el registro Viajes Blink Demo, los clientes y las ventas de Solana Devnet.
+## Pruebas necesarias
 
-Para demostrar IA aplicada, ejecuta npm run agente:iniciar con un proveedor compatible y pregunta por el número de clientes y las ventas. Debe aparecer [Herramienta] Consultando Solana Devnet... antes de la respuesta basada en los datos reales.
+1. Ejecutar `npm run agente:probar` en `workshops/asistente-viajero-solana` y conservar la captura donde se vea `CONSULTA ON-CHAIN APROBADA` con ventas reales del negocio `Viajes Blink Demo`.
+2. Abrir `npm run agente:web` en el puerto **8788** y comprobar que la interfaz muestre clientes, ventas e importe reales en Solana Devnet.
+3. Configurar un modelo compatible en el servidor (por ejemplo, Groq `openai/gpt-oss-20b` con clave privada). Abrir el chat, preguntar por clientes y ventas y comprobar que debajo de la respuesta aparezca `IA + herramienta consultar_registro_ventas_sol`. La aplicación verifica que el modelo llame la herramienta antes de redactar una respuesta.
 
-Guardar las capturas de ambas pruebas, sin mostrar claves privadas, tokens de API o wallets secretas.
+Guardar capturas sin claves API ni frases secretas. Las consultas blockchain son de solo lectura y los importes son unidades de práctica. La pantalla de la galería es de presentación; la interfaz real de chat se abre desde el puerto 8788.
+
+Para los comandos y la explicación de cada paso, consulta el [README del Taller 1](../README.md).
