@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "agente:probar": "node scripts/probar.mjs",
-    "agente:iniciar": "node scripts/agente.mjs"
+    "agente:iniciar": "node scripts/agente.mjs",
+    "agente:web": "node src/servidor.mjs"
   },
   "engines": {
     "node": ">=20"
