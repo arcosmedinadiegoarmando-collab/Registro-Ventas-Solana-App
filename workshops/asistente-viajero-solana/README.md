@@ -1,5 +1,8 @@
 # Asistente Viajero Solana — Taller 1: Solana Agent e IA aplicada
 
+**Evidencias técnicas y capturas:** [revisar comprobantes y relación de imágenes](./evidencias/README.md). Las transacciones y resultados JSON ya son públicos; las capturas adicionales se incorporan a GitHub al subir los archivos PNG reales indicados en esa carpeta.
+
+
 **Solana Workshop Week — Proyecto de Diego Arcos**  
 **Entorno:** Solana Devnet · **Programa Anchor:** `H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe`
 
