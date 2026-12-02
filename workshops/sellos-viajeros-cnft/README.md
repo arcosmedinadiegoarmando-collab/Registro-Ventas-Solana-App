@@ -3,6 +3,12 @@
 **Solana Workshop Week · Taller 4 — Compressed NFTs**  
 **Proyecto:** Diego Armando Arcos Medina · **Red:** Solana Devnet
 
+## Interfaz visual del proyecto
+
+Este ejercicio también cuenta con una [pantalla de presentación visual](../../public/proyectos/index.html) dentro de la galería Solana de Somos Viajeros Mex. La vista correspondiente al proyecto se selecciona en el menú o desde la ruta `/proyectos/index.html#sellos` al ejecutar la aplicación principal en Codespaces (puerto 5173).
+
+La página permite explorar sus resultados y abrir pruebas en Solana Explorer. **Es una interfaz de consulta, no una aplicación que emita nuevos activos o firme transacciones.**
+
 ## Qué hace
 
 Emite un reconocimiento de prueba llamado **Sello Viajero - Demo 01** como NFT comprimido (cNFT) usando **Bubblegum V2**. Utiliza un Merkle Tree de 8 hojas, sin colección, y la imagen pública que preparamos para Pasaporte Viajero NFT.
