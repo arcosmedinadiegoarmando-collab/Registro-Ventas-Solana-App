@@ -83,6 +83,22 @@ Guarda capturas sin claves API:
 
 No declares terminada la integración de IA sin esa tercera comprobación.
 
+Después de obtener las verificaciones, el proyecto guarda automáticamente **dos comprobantes sin claves secretas**:
+
+- `evidencias/resultado-rpc.json`: creado por `npm run agente:probar` cuando la lectura blockchain es correcta.
+- `evidencias/resultado-ia.json`: creado **solo después de que el modelo de IA invoque la herramienta y responda correctamente** desde la interfaz del puerto 8788.
+
+Publica ambos en GitHub cuando existan. En una terminal nueva ubicada en la carpeta del taller, ejecuta:
+
+```bash
+git add evidencias/resultado-rpc.json evidencias/resultado-ia.json
+git commit -m "Documentar consulta RPC y agente IA en Devnet"
+git push origin main
+```
+
+Si uno de los archivos no existe, **no inventes ni fabriques la prueba**; revisa qué etapa falta completar. El código y la interfaz se publicaron antes que estas pruebas.
+
+
 - [Ver carpeta de evidencias](./evidencias/README.md)
 - [Repositorio público](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App)
 - [Carpeta del proyecto](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/asistente-viajero-solana)
