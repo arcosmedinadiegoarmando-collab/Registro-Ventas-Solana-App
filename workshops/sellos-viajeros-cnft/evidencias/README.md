@@ -21,3 +21,18 @@ El 1 de diciembre de 2026 se creó un árbol Merkle de capacidad 8 con Bubblegum
 La consulta `getAsset` se completó mediante un endpoint DAS de Helius Devnet. Se compararon el nombre `Sello Viajero - Demo 01`, el propietario `Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD`, la URI de `metadata/sello.json` y el indicador `compressed: true`. Todos coincidieron. La API Key no se almacena en GitHub.
 
 **No publiques** la URL del endpoint si incluye una clave API, ni el contenido de las carpetas `.privado/`.
+
+## Capturas para incorporar en GitHub
+
+Además de los comprobantes on-chain ya publicados, se seleccionaron estas **capturas originales de la ejecución y la interfaz** para facilitar la revisión del Taller 4 — Bubblegum V2:
+
+| Archivo PNG | Qué muestra |
+| --- | --- |
+| `01_verificacion_das.png` | Verificación DAS de nombre, propietario, metadata y compresión. |
+| `02_interfaz_sellos.png` | Presentación visual de Sellos Viajeros. |
+
+**Estado de estas imágenes:** las capturas se prepararon en un paquete ZIP fuera de GitHub; **todavía necesitan subirse a esta carpeta**. Por eso esta sección enumera sus nombres, pero no muestra enlaces rotos ni afirma que las imágenes ya estén publicadas.
+
+Para incorporarlas: entra en [esta carpeta de evidencias en la rama main](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/sellos-viajeros-cnft/evidencias), selecciona **Add file → Upload files**, carga los PNG de este taller y confirma con **Commit changes** en la rama `main`. Después pueden insertarse como imágenes en este README con la sintaxis `![Descripción](./nombre-del-archivo.png)`.
+
+No subas capturas con API Keys, frases de recuperación, wallets privadas ni datos personales reales. La evidencia técnica principal se conserva en los archivos JSON y en las transacciones de Solana Explorer.
