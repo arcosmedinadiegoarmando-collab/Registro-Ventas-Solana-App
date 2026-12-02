@@ -1,6 +1,6 @@
 # Evidencias — Sellos Viajeros cNFT (Taller 4)
 
-**Estado: árbol creado y cNFT emitido en Solana Devnet.** La transacción de emisión se consultó desde Codespaces y apareció como **finalized**. También se comprobó que el árbol registra una emisión y que el Asset ID se deriva correctamente. **La validación de nombre, propietario y metadata mediante DAS API sigue pendiente.**
+**Estado: árbol creado y cNFT emitido en Solana Devnet.** La transacción de emisión se consultó desde Codespaces y apareció como **finalized**. También se comprobó que el árbol registra una emisión y que el Asset ID se deriva correctamente. **Verificación DAS completada el 1 de diciembre de 2026:** Helius devolvió el nombre, propietario y URI de metadata esperados y confirmó `compressed: true`. El verificador imprimió «VERIFICACIÓN APROBADA». La captura de terminal se conserva en la conversación; aún falta subir el PNG al repositorio.
 
 ## Resultados reales
 
@@ -18,6 +18,6 @@
 
 El 1 de diciembre de 2026 se creó un árbol Merkle de capacidad 8 con Bubblegum V2. Se emitió un cNFT en la primera hoja. El comando `npm run cnft:verificar` confirmó el estado `finalized` de la transacción, el contador de una emisión y el Asset ID calculado.
 
-Para completar la prueba del activo comprimido debemos ejecutar `getAsset` usando un endpoint Devnet compatible con DAS. Solo entonces podremos comparar el nombre, propietario, URI de metadata y el indicador de compresión con los datos esperados.
+La consulta `getAsset` se completó mediante un endpoint DAS de Helius Devnet. Se compararon el nombre `Sello Viajero - Demo 01`, el propietario `Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD`, la URI de `metadata/sello.json` y el indicador `compressed: true`. Todos coincidieron. La API Key no se almacena en GitHub.
 
 **No publiques** la URL del endpoint si incluye una clave API, ni el contenido de las carpetas `.privado/`.
