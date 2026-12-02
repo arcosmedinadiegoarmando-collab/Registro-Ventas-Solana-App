@@ -105,7 +105,7 @@ footer{padding:30px 10px 15px;font-size:11px;color:#78909b;text-align:center;lin
 <main>
 <section class="intro">
  <div><div class="eyebrow">Mis proyectos · Solana Devnet</div><h1>Experiencias creadas en blockchain</h1><p class="desc">Una muestra de los ejercicios desarrollados durante Solana Workshop Week. Cada proyecto tiene sus propios resultados y comprobantes en Devnet.</p></div>
- <div class="status"><span class="green-dot"></span>4 proyectos con evidencias</div>
+ <div class="status"><span class="green-dot"></span>4 verificados · 1 por comprobar</div>
 </section>
 <div class="layout">
  <aside class="side"><h2>EXPLORAR PROYECTOS</h2><nav class="navs" id="navs" aria-label="Proyectos"></nav><p class="sidebar-note">Son prototipos educativos. Los puntos, reconocimientos y ventas son de práctica; no tienen valor comercial.</p></aside>
@@ -168,7 +168,7 @@ function show(id){
  add(hinner,el('p','',p.subtitle));
  const val=add(hero,el('div','hero-count-wrap'));add(val,el('div','hero-count',p.big));add(val,el('div','hero-count-label',p.bigLabel));
  const overview=add(content,el('section','panel'));
- const title=add(overview,el('div','panel-title'));add(title,el('h3','','Así funciona'));add(title,el('span','','Registro de prueba'));
+ const title=add(overview,el('div','panel-title'));add(title,el('h3','','Así funciona'));add(title,el('span','',p.visual==='agent'?'Pendiente de validación':'Registro de prueba'));
  const showcase=add(overview,el('div','showcase'));
  const descr=add(showcase,el('div'));add(descr,el('p','desc',p.description));
  const badges=add(descr,el('div','badges'));badges.style.marginTop='18px';
@@ -217,6 +217,7 @@ function show(id){
   add(buttons,actionBtn('Abrir demo del asistente (8788)','https://cuddly-fiesta-jrrxpw6pg5w73jqj6-8788.app.github.dev/',true));
   add(proof,el('p','info','El agente incluye una interfaz web de chat. Su prueba de lectura Solana y el modelo de IA con invocación de herramientas aún requieren ejecución en Codespaces. El puerto 8788 solo estará disponible cuando el servidor esté encendido.'));
  } else if(p.visual==='action'){
+  add(buttons,actionBtn('Abrir demo de Solana Actions (8787)','https://cuddly-fiesta-jrrxpw6pg5w73jqj6-8787.app.github.dev/',true));
   const a=add(proof,el('p','info'));a.innerHTML='<strong>Prueba completa:</strong> GET y POST, firma de la autoridad y lectura de la venta on-chain. La aplicación web que permite explorar la Action funciona por separado en el puerto 8787 de Codespaces; todavía no incorpora firma de wallet en navegador.';
  } else {
   add(proof,el('p','info','Los identificadores, estados y enlaces corresponden a las evidencias publicadas del proyecto. La pantalla es una consulta visual; no crea nuevas transacciones ni solicita claves.'));
