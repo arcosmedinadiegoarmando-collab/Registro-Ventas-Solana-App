@@ -4,6 +4,27 @@
 
 La transacción finalizó correctamente y la verificación de `npm run nft:verificar` confirmó que el activo existe en Devnet y coincide con el nombre, propietario y URI de metadata esperados.
 
+
+## Capturas publicadas (vista previa)
+
+Las siguientes imágenes son capturas de las pruebas y de la interfaz de este proyecto. Se encuentran publicadas en este repositorio; puedes abrir cada PNG o consultarlo aquí mismo.
+
+**NFT Pasaporte Viajero visible en el explorador de Metaplex Core.**
+
+![NFT Pasaporte Viajero visible en el explorador de Metaplex Core.](./01_nft_metaplex.png)
+
+**Transacción confirmada en Solana Explorer.**
+
+![Transacción confirmada en Solana Explorer.](./02_transaccion_finalizada.png)
+
+**Comprobación desde Codespaces.**
+
+![Comprobación desde Codespaces.](./03_verificacion_codespaces.png)
+
+**Interfaz visual de Pasaporte Viajero.**
+
+![Interfaz visual de Pasaporte Viajero.](./04_interfaz_pasaporte.png)
+
 ## Comprobaciones verificables
 
 - [NFT e imagen en Metaplex Core Explorer](https://core.metaplex.com/explorer/BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw?env=devnet)
@@ -11,17 +32,9 @@ La transacción finalizó correctamente y la verificación de `npm run nft:verif
 - [Datos de la emisión: resultado.json](./resultado.json)
 - [Código de verificación](../scripts/verificar-nft.mjs)
 
-## Las tres capturas de pantalla
-
-1. `01_nft_metaplex.png`: vista del NFT y su imagen en Metaplex Core Explorer.
-2. `02_transaccion_finalizada.png`: resumen de Solana Explorer con estado `Success` y confirmación `Finalized`.
-3. `03_verificacion_codespaces.png`: terminal de Codespaces con `VERIFICACIÓN APROBADA`.
-
-Las tres capturas **ya se incluyeron en el paquete ZIP de entrega preparado en la conversación**. Para que también se vean aquí en GitHub, hay que subir esos tres archivos PNG a esta carpeta desde **Add file → Upload files**. El archivo `resultado.json` y los enlaces anteriores ya están publicados y permiten revisar la emisión sin las capturas.
-
 No se incluyeron claves privadas ni frases de recuperación. El NFT es una demostración educativa en Devnet y no representa una reserva ni una operación comercial.
 
-## Capturas para incorporar en GitHub
+## Inventario de imágenes y archivos
 
 Además de los comprobantes on-chain ya publicados, se seleccionaron estas **capturas originales de la ejecución y la interfaz** para facilitar la revisión del Taller 3 — Metaplex Core:
 
@@ -32,8 +45,8 @@ Además de los comprobantes on-chain ya publicados, se seleccionaron estas **cap
 | `03_verificacion_codespaces.png` | Verificación de la emisión desde Codespaces. |
 | `04_interfaz_pasaporte.png` | Presentación visual del NFT en la galería. |
 
-**Estado de estas imágenes:** las capturas se prepararon en un paquete ZIP fuera de GitHub; **todavía necesitan subirse a esta carpeta**. Por eso esta sección enumera sus nombres, pero no muestra enlaces rotos ni afirma que las imágenes ya estén publicadas.
+**Estado de estas imágenes:** todos los PNG listados para este taller ya están publicados en esta carpeta y se muestran arriba.
 
-Para incorporarlas: entra en [esta carpeta de evidencias en la rama main](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/pasaporte-viajero-nft/evidencias), selecciona **Add file → Upload files**, carga los PNG de este taller y confirma con **Commit changes** en la rama `main`. Después pueden insertarse como imágenes en este README con la sintaxis `![Descripción](./nombre-del-archivo.png)`.
+Los archivos también se pueden descargar individualmente desde la carpeta de evidencias.
 
 No subas capturas con API Keys, frases de recuperación, wallets privadas ni datos personales reales. La evidencia técnica principal se conserva en los archivos JSON y en las transacciones de Solana Explorer.
