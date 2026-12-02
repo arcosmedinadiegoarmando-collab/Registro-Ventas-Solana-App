@@ -1,0 +1,34 @@
+{
+  "proyecto": "Asistente Viajero Solana",
+  "taller": "Solana Agent e IA aplicada",
+  "tipo": "lectura RPC on-chain sin modelo de IA",
+  "verificacion": "APROBADA",
+  "datos": {
+    "red": "devnet",
+    "negocio": "Viajes Blink Demo",
+    "programa": "H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe",
+    "registro": "EYZfZ2u1xkcetFyA3Q2BRY2E9vbTo8FpD6YrBZ7ytiDR",
+    "propietario": "Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD",
+    "numeroClientes": 1,
+    "ultimoId": 1,
+    "totalVentas": 1,
+    "montoTotal": 150,
+    "unidad": "unidades de práctica, no pesos ni pagos reales",
+    "clientes": [
+      {
+        "id": 1,
+        "nombre": "Cliente Blink Prueba",
+        "compras": 1,
+        "ventas": [
+          {
+            "sku": "B0001",
+            "descripcion": "Reserva de viaje de prueba",
+            "monto": 150
+          }
+        ]
+      }
+    ],
+    "consultadoUTC": "2026-12-02T04:03:05.806Z"
+  },
+  "nota": "La lectura on-chain se ha comprobado. Para certificar la parte de IA debe invocarse además un modelo con herramienta real."
+}

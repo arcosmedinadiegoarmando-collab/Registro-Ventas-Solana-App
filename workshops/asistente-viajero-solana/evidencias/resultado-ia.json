@@ -1,0 +1,16 @@
+{
+  "proyecto": "Asistente Viajero Solana",
+  "taller": "Solana Agent e IA aplicada",
+  "modo": "Modelo de IA con llamada a herramienta",
+  "modelo": "openai/gpt-oss-20b",
+  "herramienta": "consultar_registro_ventas_sol",
+  "herramientaInvocada": true,
+  "red": "devnet",
+  "programa": "H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe",
+  "negocio": "Viajes Blink Demo",
+  "clientes": 1,
+  "ventas": 1,
+  "totalUnidadesDePrueba": 150,
+  "fechaUTC": "2026-12-02T04:13:23.935Z",
+  "nota": "La respuesta se obtuvo con un proveedor de IA y datos consultados por RPC. No se guardan claves, prompts ni wallets privadas."
+}
