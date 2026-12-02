@@ -1,0 +1,17 @@
+import { existsSync } from 'node:fs';
+import { wallet, connection, direcciones, leerVenta, EVIDENCIA, leerResultado, PROGRAM_ID } from '../src/solana.mjs';
+if(!existsSync(EVIDENCIA))throw new Error('Falta evidencias/resultado.json. Ejecuta primero npm run blink:probar.');
+const e=leerResultado();
+const owner=wallet().publicKey;
+if(e.owner!==owner.toBase58() || e.programId!==PROGRAM_ID.toBase58())throw new Error('La evidencia no corresponde a esta wallet ni al programa Advanced.');
+const cuenta=await connection.getAccountInfo(direcciones(owner,e.sku).venta,'confirmed');
+const venta=leerVenta(cuenta);
+const status=(await connection.getSignatureStatuses([e.firma],{searchTransactionHistory:true})).value[0];
+if(venta.sku!==e.sku || venta.monto!==e.monto || venta.descripcion!==e.descripcion || !status || status.err)throw new Error('VERIFICACIÓN FALLIDA: revisar venta y firma en Explorer.');
+console.log('VENTA RÁPIDA / SOLANA ACTIONS / DEVNET');
+console.log('Programa:',e.programId);
+console.log('Venta:',venta.sku,'-',venta.descripcion,'-',venta.monto,'unidades');
+console.log('Firma:',e.firma);
+console.log('Estado:',status.confirmationStatus??'sin estado');
+console.log('Explorer:',e.explorer);
+console.log('VERIFICACIÓN APROBADA: GET y POST prepararon transacción; venta firmada y guardada en el programa Advanced.');
