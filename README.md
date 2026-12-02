@@ -15,7 +15,7 @@ Hice las pruebas el **22 de noviembre de 2026**. Las operaciones de escritura fu
 
 | Taller | Carpeta del proyecto | Dirección de referencia Devnet | Estado comprobado |
 | --- | --- | --- | --- |
-| **1 · Solana Agent e IA aplicada** | [Asistente Viajero Solana](./workshops/asistente-viajero-solana/README.md) | `H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe` (programa consultado) | Interfaz y herramientas preparadas; **prueba con IA real pendiente** |
+| **1 · Solana Agent e IA aplicada** | [Asistente Viajero Solana](./workshops/asistente-viajero-solana/README.md) | `H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe` (programa consultado) | Consulta RPC y uso de herramienta por el modelo de IA comprobados ([evidencias](./workshops/asistente-viajero-solana/evidencias/README.md)); evaluación de WayLearn pendiente |
 | **2 · Tokens SPL** | [Viajeros Points](./workshops/viajeros-points-spl/README.md) | [Mint VPOINT](https://explorer.solana.com/address/DZQxZZUkBE4gaw9Ukj5MkqHMG1p9r1fZnk4hBWzpYegv?cluster=devnet) | 100 tokens emitidos y 25 transferidos, según [resultado.json](./workshops/viajeros-points-spl/evidencias/resultado.json) |
 | **3 · NFTs con Metaplex Core** | [Pasaporte Viajero NFT](./workshops/pasaporte-viajero-nft/README.md) | [Dirección del NFT](https://core.metaplex.com/explorer/BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw?env=devnet) | NFT creado y comprobado, según [resultado.json](./workshops/pasaporte-viajero-nft/evidencias/resultado.json) |
 | **4 · cNFTs Bubblegum V2** | [Sellos Viajeros](./workshops/sellos-viajeros-cnft/README.md) | Asset ID: `DgunmNaK9tNx4USSkTaRDU235bMQLiMxcK6MiKUJV1g` · [Árbol en Explorer](https://explorer.solana.com/address/9236YZGpJ2Rtnkhfg4wZNxLaKNCQ4Fwem2rt5khYeAdZ?cluster=devnet) | Árbol y emisión confirmados; [comprobante](./workshops/sellos-viajeros-cnft/evidencias/resultado.json) y verificación DAS documentada |
@@ -27,7 +27,7 @@ Para los talleres 2–4, la dirección relevante es el **mint**, el **NFT Asset 
 
 La [galería visual](./public/proyectos/index.html) permite explorar los proyectos 2–5 con resultados e identificadores verificables en Devnet. Abre la app en Cuddly Fiesta con `npm run dev` y el puerto **5173**, y añade `/proyectos/index.html` al enlace. La aplicación principal también tiene una opción llamada **Ver mis proyectos Solana**.
 
-El Taller 1 cuenta además con una [interfaz de chat](./workshops/asistente-viajero-solana/README.md) en el puerto **8788**. La consulta RPC y la conexión a un modelo de IA son pruebas separadas; la segunda aún requiere verificación. Estas interfaces son prototipos educativos y de consulta; **no procesan compras reales**.
+El Taller 1 cuenta además con una [interfaz de chat](./workshops/asistente-viajero-solana/README.md) en el puerto **8788**. La consulta RPC y la conexión al modelo de IA fueron verificadas por separado, con evidencias guardadas en el repositorio. Estas interfaces son prototipos educativos y de consulta; **no procesan compras reales**.
 
 ---
 
