@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092b41">
+<title>Asistente Viajero | Solana + IA</title>
+<style>
+:root{font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1b3346;background:#eff5f7;--navy:#092b41;--teal:#008d91;--line:#e2eaee;--muted:#667b8b}
+*{box-sizing:border-box}
+body{margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.6}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #edb55d;outline-offset:3px}
+a{color:#177d88;text-decoration:none}
+a:hover{text-decoration:underline}
+.shell{max-width:1250px;min-height:100vh;margin:auto;display:grid;grid-template-columns:285px minmax(0,1fr);background:#fff;box-shadow:0 0 45px #0b34451c}
+.sidebar{background:var(--navy);color:#e9f5f6;padding:29px 23px;display:flex;flex-direction:column}
+.brand{font-size:13px;font-weight:850;letter-spacing:.085em;display:flex;align-items:center;gap:10px}
+.brand-logo{display:grid;place-items:center;background:linear-gradient(145deg,#1caaa8,#0b7188);width:42px;height:42px;border-radius:12px;font-size:22px}
+.edition{color:#8ebdbf;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin:35px 0 9px}
+.side-title{font-size:24px;font-weight:800;line-height:1.18;letter-spacing:-.04em}
+.side-desc{font-size:12px;color:#b2d2d7;line-height:1.7}
+.status{display:flex;align-items:center;gap:9px;border:1px solid #366176;border-radius:12px;padding:13px;margin-top:23px;font-size:12px;line-height:1.45}
+.dot{width:8px;height:8px;border-radius:50%;background:#deb55c;flex-shrink:0}
+.dot.good{background:#5ccfa7}
+.side-link{display:block;margin-top:21px;font-size:12px;color:#b8e8e5}
+.sidebar footer{margin-top:auto;padding-top:30px;color:#86b6c1;font-size:11px;line-height:1.8}
+.screen{min-width:0;display:flex;flex-direction:column}
+.top{min-height:86px;display:flex;justify-content:space-between;align-items:center;padding:21px 31px;gap:18px;border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;letter-spacing:-.025em;margin:0 0 5px}
+.top p{margin:0;color:var(--muted);font-size:11px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;background:#e9f7f2;color:#13765c;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start;padding:28px 31px;flex:1}
+.chat{border:1px solid var(--line);border-radius:17px;min-width:0;box-shadow:0 8px 23px #17334b08;overflow:hidden;background:#fff}
+.chat-head{padding:20px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chat-head strong{font-size:14px}
+.chat-head span{font-size:10px;color:#7c92a0}
+.messages{min-height:335px;max-height:500px;overflow-y:auto;padding:24px;background:linear-gradient(180deg,#fafdfe,#fff)}
+.message{display:flex;margin-bottom:16px}
+.message.user{justify-content:flex-end}
+.bubble{max-width:89%;font-size:13px;line-height:1.65;padding:12px 15px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.bot .bubble{background:#eef7f7;border:1px solid #e2eeee;color:#214755;border-top-left-radius:4px}
+.message.user .bubble{background:#0d7d88;color:white;border-top-right-radius:4px}
+.meta{font-size:10px;color:#79909c;margin:6px 2px 0}
+.typing{color:#66899a;font-size:12px;padding:6px 4px}
+.examples{padding:14px 22px;border-top:1px solid var(--line)}
+.examples small{display:block;font-size:10px;color:#8296a0;margin-bottom:10px}
+.questions{display:flex;flex-wrap:wrap;gap:8px}
+.question{border:1px solid #d3e6e6;background:#f3fafa;color:#15727d;padding:8px 10px;border-radius:22px;font-size:11px;font-weight:650}
+.question:hover{background:#e5f5f4}
+.composer{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:15px 18px}
+.composer input{width:100%;min-width:0;padding:13px 15px;border:1px solid #d7e3e8;border-radius:10px;font-size:13px;outline:none}
+.composer input:focus{border-color:#0a9aa4;box-shadow:0 0 0 3px #d7f4f3}
+.send{background:#078a8f;color:white;padding:12px 18px;border:0;border-radius:9px;font-weight:800;font-size:12px}
+.rail{display:flex;flex-direction:column;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 8px 23px #17334b07}
+.panel h2{font-size:13px;margin:0 0 15px}
+.metric{padding:12px 0;border-bottom:1px solid #edf1f3}
+.metric:last-of-type{border-bottom:0}
+.metric small{display:block;color:#718694;font-size:11px}
+.metric strong{font-size:26px;display:block;line-height:1.4;font-weight:800;letter-spacing:-.05em}
+.mono{font:10px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#58788b}
+.note{font-size:11px;color:#697f8e;line-height:1.7;margin:16px 0 0}
+.level{border-radius:10px;padding:10px;background:#fff9ea;border:1px solid #f2e3b9;color:#855f24;font-size:11px;line-height:1.5}
+.level.good{background:#edf9f3;border-color:#c8e8d7;color:#237251}
+.bottom{padding:16px 31px;border-top:1px solid var(--line);color:#8294a0;font-size:10px;line-height:1.7}
+@media(max-width:1050px){.content{grid-template-columns:1fr}.rail{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:750px){.shell{display:block}.sidebar{padding:16px 20px}.edition,.side-desc,.sidebar footer,.side-link{display:none}.side-title{font-size:18px}.status{margin-top:10px;padding:9px}.top{padding:18px}.content{padding:15px;gap:12px}.rail{display:grid;grid-template-columns:1fr}.messages{min-height:260px;max-height:390px}.chat-head,.examples{padding:15px}.composer{padding:12px}.bubble{max-width:95%}.bottom{padding:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-logo">✈</div> SOMOS VIAJEROS MEX</div>
+  <div class="edition">Solana Workshop Week · Taller 01</div>
+  <div class="side-title">Asistente<br>Viajero Solana</div>
+  <p class="side-desc">Consulta los movimientos de Viajes Blink Demo mediante datos registrados en Solana Devnet.</p>
+  <div class="status"><span class="dot" id="dot"></span><span id="mode">Comprobando conexión con Devnet…</span></div>
+  <a class="side-link" href="https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/asistente-viajero-solana" target="_blank" rel="noopener noreferrer">Ver código y documentación ↗</a>
+  <footer>Prototipo educativo · Solo lectura<br>No se solicitan firmas ni claves de wallets.</footer>
+ </aside>
+ <div class="screen">
+  <div class="top">
+   <div><h1>Tu registro de ventas, explicado</h1><p>Pregúntale al asistente por clientes, ventas e importes de prueba.</p></div>
+   <div class="pill">● Solana Devnet</div>
+  </div>
+  <div class="content">
+   <section class="chat" aria-label="Chat del asistente">
+    <div class="chat-head"><strong>Conversación</strong><span id="modelName">Consulta segura de solo lectura</span></div>
+    <div class="messages" id="messages" aria-live="polite">
+     <div class="message bot"><div><div class="bubble">Hola, soy el Asistente Viajero. Puedo mostrarte las ventas y los clientes que existen en nuestro registro de prueba en Solana Devnet. ¿Qué quieres consultar?</div><div class="meta">Bienvenida · Sin modificar la blockchain</div></div></div>
+    </div>
+    <div class="examples"><small>PRUEBA UNA PREGUNTA</small><div class="questions">
+     <button class="question" data-p="¿Cuántos clientes tiene Viajes Blink Demo?">¿Cuántos clientes hay?</button>
+     <button class="question" data-p="¿Qué ventas tenemos registradas?">Mostrar ventas</button>
+     <button class="question" data-p="¿Cuál es el importe total de las ventas?">Consultar importe total</button>
+    </div></div>
+    <form class="composer" id="form"><input id="question" maxlength="350" required autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Pregunta al asistente"><button class="send" id="send" type="submit">Enviar ↗</button></form>
+   </section>
+   <aside class="rail">
+    <section class="panel">
+     <h2>Estado del negocio</h2>
+     <div class="metric"><small>Clientes activos</small><strong id="clientes">—</strong></div>
+     <div class="metric"><small>Ventas activas</small><strong id="ventas">—</strong></div>
+     <div class="metric"><small>Importe de prueba</small><strong id="total">—</strong></div>
+     <p class="note" id="consultado">Consultando cuentas reales de Solana Devnet…</p>
+    </section>
+    <section class="panel">
+     <h2>¿Qué comprueba la aplicación?</h2>
+     <p class="level" id="iaStatus">Comprobando configuración de IA…</p>
+     <p class="note">El asistente lee datos públicos del programa Anchor. Si conectas un modelo compatible, la respuesta se genera después de invocar la herramienta <strong>consultar_registro_ventas_sol</strong>.</p>
+     <p class="note">Los importes no son pesos ni pagos reales.</p>
+     <a href="https://explorer.solana.com/address/H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe?cluster=devnet" target="_blank" rel="noopener noreferrer" class="side-link" style="color:#007c83;display:block">Ver programa en Explorer ↗</a>
+    </section>
+   </aside>
+  </div>
+  <div class="bottom">© 2026 · Diego Arcos · Solana Engineering Track · Entorno Devnet. Esta demostración no recibe pagos ni realiza reservas.</div>
+ </div>
+</div>
+<script>
+const statusEl=document.getElementById('mode'),dot=document.getElementById('dot');
+const chat=document.getElementById('messages'),form=document.getElementById('form');
+const input=document.getElementById('question'),send=document.getElementById('send');
+let working=false;
+function setSummary(d){
+ document.getElementById('clientes').textContent=d.numeroClientes;
+ document.getElementById('ventas').textContent=d.totalVentas;
+ document.getElementById('total').textContent=d.montoTotal+' unidades';
+ document.getElementById('consultado').textContent='Lectura desde Solana Devnet · '+d.negocio;
+}
+function setMode(ia,model){
+ dot.classList.add('good');
+ statusEl.textContent=ia?'IA conectada + consulta de Solana':'Consulta directa Devnet · IA sin conectar';
+ const badge=document.getElementById('iaStatus');
+ badge.textContent=ia?'IA activa · Herramienta de consulta blockchain disponible.':'Modo de prueba sin IA. Las preguntas utilizan consultas RPC directas; falta configurar un modelo para completar el Taller 1.';
+ badge.className='level'+(ia?' good':'');
+ document.getElementById('modelName').textContent=ia?'Modelo: '+model:'Lectura Solana, sin modelo de IA';
+}
+function bubble(message,user,label){
+ const row=document.createElement('div');row.className='message '+(user?'user':'bot');
+ const group=document.createElement('div');
+ const text=document.createElement('div');text.className='bubble';text.textContent=message;
+ const meta=document.createElement('div');meta.className='meta';meta.textContent=label;
+ group.append(text,meta);row.appendChild(group);chat.appendChild(row);chat.scrollTop=chat.scrollHeight;return row;
+}
+async function load(){
+ try{
+  const r=await fetch('/api/estado',{cache:'no-store'});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'Error en Solana');
+  setMode(d.iaActiva,d.modelo);setSummary(d.datos);
+ }catch(e){
+  statusEl.textContent='No se pudo consultar Devnet';dot.classList.remove('good');
+  document.getElementById('iaStatus').textContent='Revisa el servidor y la conexión RPC.';
+  document.getElementById('consultado').textContent=e.message;
+ }
+}
+async function ask(question){
+ if(working||!question.trim())return;
+ working=true;send.disabled=true;input.disabled=true;
+ bubble(question,true,'Pregunta enviada');
+ const pending=bubble('Consultando los datos de Solana Devnet…',false,'Obteniendo respuesta');
+ try{
+  const r=await fetch('/api/preguntar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pregunta:question})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'La consulta falló');
+  pending.remove();
+  setSummary(d.datos);
+  bubble(d.respuesta,false,d.herramientaUsada?'IA + herramienta consultar_registro_ventas_sol':'Respuesta desde Solana RPC · sin IA');
+ }catch(e){
+  pending.remove();bubble('No se pudo completar la consulta: '+e.message,false,'Error de consulta');
+ }finally{
+  working=false;send.disabled=false;input.disabled=false;input.focus();
+ }
+}
+form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();input.value='';ask(q);});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.p)));
+load();
+</script>
+</body></html>
