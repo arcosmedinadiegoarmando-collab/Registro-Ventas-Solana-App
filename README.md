@@ -19,6 +19,10 @@ Preparé el ejercicio del **Taller 2: Tokens SPL** para crear y transferir punto
 
 ---
 
+### Taller 1: Asistente Viajero Solana (Agentes e IA aplicada)
+
+Implementé una herramienta de consulta RPC para leer los clientes y ventas del negocio de prueba en Solana Devnet, además de un agente conversacional compatible con modelos de IA que permiten invocar herramientas. **Pendiente de ejecutar en Codespaces y de probar con un modelo real.** [Ver el proyecto](./workshops/asistente-viajero-solana/README.md).
+
 ### Taller 5: Venta Rápida (Solana Actions y Blinks)
 
 Preparé el proyecto [Venta Rápida — Viajes Blink Demo](./workshops/venta-rapida-blink/README.md). Incluye una API HTTP con GET, POST, OPTIONS y `actions.json` para preparar una transacción `registrar_venta` contra el programa Advanced. **Falta ejecutar la prueba completa de firma y registro on-chain** en Codespaces; no se trata todavía de un Blink público y permanente.
