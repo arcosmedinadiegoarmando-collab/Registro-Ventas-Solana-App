@@ -6,6 +6,18 @@
 **Solana Workshop Week · Taller 4 — Compressed NFTs**  
 **Proyecto:** Diego Armando Arcos Medina · **Red:** Solana Devnet
 
+## Capturas del proyecto
+
+**Verificación DAS en Solana Devnet**
+
+![Verificación DAS en Solana Devnet](./evidencias/01_verificacion_das.png)
+
+**Interfaz de Sellos Viajeros**
+
+![Interfaz de Sellos Viajeros](./evidencias/02_interfaz_sellos.png)
+
+Consulta [todas las capturas y resultados](./evidencias/README.md). Estas imágenes documentan las pruebas y la interfaz; no sustituyen la comprobación de las transacciones ni implican la aprobación de WayLearn.
+
 ## Interfaz visual del proyecto
 
 Este ejercicio también cuenta con una [pantalla de presentación visual](../../public/proyectos/index.html) dentro de la galería Solana de Somos Viajeros Mex. La vista correspondiente al proyecto se selecciona en el menú o desde la ruta `/proyectos/index.html#sellos` al ejecutar la aplicación principal en Codespaces (puerto 5173).
