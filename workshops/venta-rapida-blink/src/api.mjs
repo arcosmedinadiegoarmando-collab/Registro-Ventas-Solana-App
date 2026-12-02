@@ -64,10 +64,88 @@ export function crearServidor() {
         return responder(res,200,await datosPOST(body,url.searchParams.get('sku')??''));
       }
       if(req.method==='GET' && url.pathname==='/') {
-        const host = req.headers.host??'localhost:8787';
-        const urlGET='http://'+host+'/api/actions/venta-rapida';
         res.writeHead(200,{...HEADERS,'content-type':'text/html; charset=utf-8'});
-        res.end('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viajes Blink Demo</title><body style="font:18px system-ui;max-width:760px;margin:6vh auto;padding:20px"><h1>Viajes Blink Demo</h1><p>Action API para registrar ventas de viaje por 150 unidades de prueba en Solana Devnet.</p><p>La API GET describe la venta y POST prepara la transacción. Solo la autoridad del negocio puede autorizarla.</p><p><a href="'+urlGET+'">Ver descripción de la Action (GET)</a></p><p><a href="/actions.json">Ver actions.json</a></p><p>No es una página de pagos ni registra ventas automáticamente al abrir el enlace.</p></body></html>');
+        res.end(`<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Viajes Blink Demo | Solana Devnet</title>
+ <style>
+  :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#183046;background:#f5f8fb}
+  *{box-sizing:border-box}
+  body{margin:0}
+  header{background:#08263c;color:#fff;padding:20px 6vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-weight:800;letter-spacing:.05em}.devnet{font-size:13px;background:#176257;padding:8px 12px;border-radius:30px}
+  main{max-width:860px;padding:35px 20px 75px;margin:auto}
+  .eyebrow{color:#087b80;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:750}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:10px 0 14px}
+  .intro{color:#526478;font-size:17px;line-height:1.6}
+  .card{background:#fff;border:1px solid #e4eaf0;border-radius:18px;box-shadow:0 8px 32px #1235530d;margin:24px 0;padding:25px}
+  .price{font-size:34px;font-weight:800;margin:8px 0}.muted{color:#66788a}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid #edf0f4;margin-top:24px;padding-top:20px}
+  .details small{display:block;color:#64748b;margin-bottom:5px}.details strong{font-size:15px}
+  button{border:0;border-radius:11px;background:#087f83;color:#fff;padding:14px 20px;font-weight:750;cursor:pointer;font-size:15px}
+  button.secondary{background:#edf4f7;color:#134153}
+  button:hover{filter:brightness(.95)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+  .note{font-size:14px;color:#596c7d;line-height:1.6;margin-top:20px}
+  #resultado{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f9;border-radius:12px;padding:16px;margin-top:17px;display:none;line-height:1.5}
+  .technical{font-size:13px}
+  .technical a{color:#096c83}
+  @media(max-width:560px){.details{grid-template-columns:1fr}.card{padding:18px}header{padding:17px 20px}}
+ </style>
+</head>
+<body>
+<header><div class="brand">✈ SOMOS VIAJEROS MEX · DEMO</div><span class="devnet">Solana Devnet</span></header>
+<main>
+ <div class="eyebrow">Solana Actions y Blinks · Taller 5</div>
+ <h1>Viajes Blink Demo</h1>
+ <p class="intro">Registra una venta demostrativa de viaje mediante una Action de Solana. Este ejercicio no realiza pagos ni reservas reales.</p>
+ <section class="card">
+  <span class="eyebrow">Operación preparada</span>
+  <h2>Reserva de viaje de prueba</h2>
+  <p class="muted">El precio está expresado en unidades de práctica.</p>
+  <div class="price">150 <span style="font-size:17px;font-weight:500">unidades</span></div>
+  <div class="details">
+   <div><small>Negocio de prueba</small><strong>Viajes Blink Demo</strong></div>
+   <div><small>Red</small><strong>Solana Devnet</strong></div>
+   <div><small>Acción</small><strong>Registrar venta</strong></div>
+   <div><small>Autorización</small><strong>Wallet propietaria del negocio</strong></div>
+  </div>
+  <div class="actions">
+   <button id="consultar" type="button">Consultar ficha de la venta (GET)</button>
+   <button id="config" class="secondary" type="button">Ver configuración de Actions</button>
+  </div>
+  <div id="resultado" role="status" aria-live="polite"></div>
+  <p class="note"><strong>¿Por qué no hay botón para pagar?</strong> La API ya preparó y verificó una venta en Devnet mediante una wallet de práctica desde Codespaces. Esta página permite consultar las Actions; todavía no conecta ni solicita firmas desde una wallet del navegador.</p>
+ </section>
+ <section class="card technical">
+  <strong>Para revisión técnica</strong>
+  <p>Las rutas de la API devuelven datos JSON, no páginas visuales. Es el comportamiento correcto de una Solana Action.</p>
+  <p><a href="/api/actions/venta-rapida">Abrir respuesta JSON del GET</a> · <a href="/actions.json">Abrir archivo técnico actions.json</a></p>
+ </section>
+</main>
+<script>
+ const out=document.getElementById('resultado');
+ async function mostrar(ruta,tipo){
+  out.style.display='block';out.textContent='Consultando Solana Action...';
+  try{
+   const respuesta=await fetch(ruta);
+   const datos=await respuesta.json();
+   if(!respuesta.ok)throw new Error(datos.message||'Error HTTP '+respuesta.status);
+   if(tipo==='action'){
+    const link=datos.links?.actions?.[0]?.href||'No disponible';
+    out.textContent='FICHA DE LA ACTION\\n\\nTítulo: '+datos.title+'\\nDescripción: '+datos.description+'\\nBotón: '+(datos.label||datos.links?.actions?.[0]?.label)+'\\nRuta POST: '+link+'\\n\\nEl POST prepara una transacción; la wallet debe firmarla antes de enviarla a Devnet.';
+   }else{
+    out.textContent='CONFIGURACIÓN DE SOLANA ACTIONS\\n\\n'+JSON.stringify(datos,null,2)+'\\n\\nEste archivo sirve para que un cliente compatible descubra las rutas de la API.';
+   }
+  }catch(e){out.textContent='No fue posible consultar la API: '+e.message+'\\nComprueba que el servidor siga activo en el puerto 8787.';}
+ }
+ document.getElementById('consultar').addEventListener('click',()=>mostrar('/api/actions/venta-rapida','action'));
+ document.getElementById('config').addEventListener('click',()=>mostrar('/actions.json','rules'));
+</script>
+</body></html>`);
         return;
       }
       return responder(res,404,{message:'Ruta no encontrada'});
