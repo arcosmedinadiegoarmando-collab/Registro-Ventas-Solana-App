@@ -2,6 +2,18 @@
 
 **Estado: prueba completada y verificada en Solana Devnet, 1 de diciembre de 2026.** La API local respondió correctamente a GET y POST, preparó una transacción `registrar_venta`, se firmó con la wallet de práctica y el programa Advanced confirmó la venta. `npm run blink:verificar` devolvió **VERIFICACIÓN APROBADA** y la transacción se reportó como `finalized`.
 
+## Vista previa de las capturas
+
+**Interfaz web de la Action Venta Rápida, abierta en Codespaces.**
+
+![Interfaz web de la Action Venta Rápida, abierta en Codespaces.](./01_interfaz_venta_rapida.png)
+
+**Vista del Taller 5 en la galería de proyectos.**
+
+![Vista del Taller 5 en la galería de proyectos.](./02_galeria_blink.png)
+
+Las dos capturas están publicadas. La API GET/POST y la venta B0001 confirmada se comprueban con `resultado.json` y Solana Explorer. La interfaz no implementa firma de wallet desde el navegador.
+
 ## Datos comprobables
 
 | Dato | Resultado |
@@ -19,7 +31,7 @@
 
 El ejercicio prueba una **Solana Action** y el registro efectivo de una venta on-chain en Devnet. El servidor temporal local se utilizó para simular la interacción de cliente; **no se ha desplegado todavía un Blink público permanente** ni se ha implementado cobro real. No publicar wallets secretas ni claves API. El archivo `resultado.json` contiene únicamente identificadores públicos y comprobantes de la operación.
 
-## Capturas para incorporar en GitHub
+## Capturas publicadas
 
 Además de los comprobantes on-chain ya publicados, se seleccionaron estas **capturas originales de la ejecución y la interfaz** para facilitar la revisión del Taller 5 — Actions y Blinks:
 
@@ -28,8 +40,8 @@ Además de los comprobantes on-chain ya publicados, se seleccionaron estas **cap
 | `01_interfaz_venta_rapida.png` | Interfaz de la Action Venta Rápida en Codespaces. |
 | `02_galeria_blink.png` | Presentación del proyecto en la galería. |
 
-**Estado de estas imágenes:** las capturas se prepararon en un paquete ZIP fuera de GitHub; **todavía necesitan subirse a esta carpeta**. Por eso esta sección enumera sus nombres, pero no muestra enlaces rotos ni afirma que las imágenes ya estén publicadas.
+**Estado de las imágenes:** ya se encuentran publicadas en esta carpeta de GitHub y aparecen a continuación.
 
-Para incorporarlas: entra en [esta carpeta de evidencias en la rama main](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/venta-rapida-blink/evidencias), selecciona **Add file → Upload files**, carga los PNG de este taller y confirma con **Commit changes** en la rama `main`. Después pueden insertarse como imágenes en este README con la sintaxis `![Descripción](./nombre-del-archivo.png)`.
+Los archivos PNG se pueden abrir o guardar individualmente desde GitHub.
 
 No subas capturas con API Keys, frases de recuperación, wallets privadas ni datos personales reales. La evidencia técnica principal se conserva en los archivos JSON y en las transacciones de Solana Explorer.
