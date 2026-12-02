@@ -19,6 +19,10 @@ Preparé el ejercicio del **Taller 2: Tokens SPL** para crear y transferir punto
 
 ---
 
+### Taller 5: Venta Rápida (Solana Actions y Blinks)
+
+Preparé el proyecto [Venta Rápida — Viajes Blink Demo](./workshops/venta-rapida-blink/README.md). Incluye una API HTTP con GET, POST, OPTIONS y `actions.json` para preparar una transacción `registrar_venta` contra el programa Advanced. **Falta ejecutar la prueba completa de firma y registro on-chain** en Codespaces; no se trata todavía de un Blink público y permanente.
+
 ### Taller 4: Sellos Viajeros (cNFT Bubblegum V2)
 
 Preparé el proyecto [Sellos Viajeros](./workshops/sellos-viajeros-cnft/README.md) para crear un árbol Merkle Bubblegum V2 y emitir un NFT comprimido en Solana Devnet. **Todavía no se ejecutó el árbol ni se emitió el cNFT**; es necesario correr las pruebas en Codespaces y comprobar el resultado mediante transacción y DAS API antes de entregarlo a evaluación.
