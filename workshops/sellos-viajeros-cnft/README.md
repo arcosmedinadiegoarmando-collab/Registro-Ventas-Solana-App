@@ -1,5 +1,8 @@
 # Sellos Viajeros — NFT comprimido Bubblegum V2
 
+**Evidencias técnicas y capturas:** [revisar comprobantes y relación de imágenes](./evidencias/README.md). Las transacciones y resultados JSON ya son públicos; las capturas adicionales se incorporan a GitHub al subir los archivos PNG reales indicados en esa carpeta.
+
+
 **Solana Workshop Week · Taller 4 — Compressed NFTs**  
 **Proyecto:** Diego Armando Arcos Medina · **Red:** Solana Devnet
 
