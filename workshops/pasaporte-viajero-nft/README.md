@@ -8,6 +8,12 @@ Este proyecto crea un reconocimiento digital de práctica llamado **Pasaporte Vi
 
 **Enfoque de la clase:** Asset, Owner y Metadata. En el taller explicaron que se puede emitir un NFT sin crear una colección. Utilizamos esa modalidad para probar el ciclo completo con la menor complejidad posible.
 
+## Interfaz visual del proyecto
+
+Este ejercicio también cuenta con una [pantalla de presentación visual](../../public/proyectos/index.html) dentro de la galería Solana de Somos Viajeros Mex. La vista correspondiente al proyecto se selecciona en el menú o desde la ruta `/proyectos/index.html#pasaporte` al ejecutar la aplicación principal en Codespaces (puerto 5173).
+
+La página permite explorar sus resultados y abrir pruebas en Solana Explorer. **Es una interfaz de consulta, no una aplicación que emita nuevos activos o firme transacciones.**
+
 ## Qué hay en esta carpeta
 
 - [`assets/pasaporte-viajero.svg`](./assets/pasaporte-viajero.svg): imagen original del NFT.
