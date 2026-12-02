@@ -11,6 +11,18 @@ Este proyecto crea un reconocimiento digital de práctica llamado **Pasaporte Vi
 
 **Enfoque de la clase:** Asset, Owner y Metadata. En el taller explicaron que se puede emitir un NFT sin crear una colección. Utilizamos esa modalidad para probar el ciclo completo con la menor complejidad posible.
 
+## Capturas del proyecto
+
+**NFT Pasaporte Viajero en Metaplex Core**
+
+![NFT Pasaporte Viajero en Metaplex Core](./evidencias/01_nft_metaplex.png)
+
+**Interfaz visual del proyecto**
+
+![Interfaz visual del proyecto](./evidencias/04_interfaz_pasaporte.png)
+
+Consulta [todas las capturas y resultados](./evidencias/README.md). Estas imágenes documentan las pruebas y la interfaz; no sustituyen la comprobación de las transacciones ni implican la aprobación de WayLearn.
+
 ## Interfaz visual del proyecto
 
 Este ejercicio también cuenta con una [pantalla de presentación visual](../../public/proyectos/index.html) dentro de la galería Solana de Somos Viajeros Mex. La vista correspondiente al proyecto se selecciona en el menú o desde la ruta `/proyectos/index.html#pasaporte` al ejecutar la aplicación principal en Codespaces (puerto 5173).
