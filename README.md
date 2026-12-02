@@ -19,6 +19,14 @@ Preparé el ejercicio del **Taller 2: Tokens SPL** para crear y transferir punto
 
 ---
 
+## Galería visual para usuarios
+
+Los proyectos que se desarrollaron durante Workshop Week ahora se pueden explorar mediante una [interfaz visual común](./public/proyectos/index.html). Tiene pantallas para **Viajeros Points (SPL)**, **Pasaporte Viajero (Metaplex Core)**, **Sellos Viajeros (Bubblegum V2)** y **Viajes Blink Demo (Actions)**, con los identificadores de Devnet y sus enlaces de verificación.
+
+**Abrirla desde Cuddly Fiesta:** en una terminal, desde la raíz del repositorio, ejecuta `npm run dev` y utiliza la pestaña **PUERTOS → 5173 → Abrir en navegador**. Añade `/proyectos/index.html` al final de la dirección. La página incluye un menú para elegir cada proyecto. La interfaz principal del registro de ventas también tiene un enlace llamado **Ver mis proyectos Solana**.
+
+**Alcance:** son vistas de lectura de resultados ya guardados; no permiten emitir tokens, crear NFT ni firmar transacciones en el navegador. El código de cada proyecto y sus comprobantes siguen disponibles en sus carpetas independientes.
+
 ### Taller 1: Asistente Viajero Solana (Agentes e IA aplicada)
 
 Implementé una herramienta de consulta RPC para leer los clientes y ventas del negocio de prueba en Solana Devnet, además de un agente conversacional compatible con modelos de IA que permiten invocar herramientas. **Pendiente de ejecutar en Codespaces y de probar con un modelo real.** [Ver el proyecto](./workshops/asistente-viajero-solana/README.md).
