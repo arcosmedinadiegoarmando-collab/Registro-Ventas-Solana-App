@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2a41">
+<meta name="description" content="Proyectos de Solana creados por Diego Arcos: puntos SPL, NFTs Metaplex Core, Bubblegum V2 y Solana Actions. Verificación con evidencias en Devnet.">
+<title>Proyectos Solana | Somos Viajeros Mex</title>
+<style>
+:root{--navy:#0b2840;--dark:#112f44;--aqua:#008f93;--gold:#f4b55b;--muted:#607487;--line:#dfe8ed;--surface:#fff;--bg:#f4f8fa;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#193448;background:var(--bg)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #eea94b;outline-offset:3px}
+header{background:var(--navy);color:white}
+.top{max-width:1250px;margin:auto;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:19px 26px}
+.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:800;letter-spacing:.05em}
+.mark{width:36px;height:36px;border-radius:10px;background:#0e8693;display:grid;place-items:center;font-size:21px}
+.toplink{font-size:12px;color:#c3e5e6;border:1px solid #416073;padding:10px 14px;border-radius:9px}
+.toplink:hover{background:#173f56}
+main{max-width:1250px;margin:auto;padding:28px 26px 70px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:18px 0 24px}
+.eyebrow{text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.19em;color:var(--aqua)}
+h1{font-size:clamp(31px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+.desc{font-size:14px;line-height:1.6;color:var(--muted);max-width:650px;margin:0}
+.status{display:inline-flex;align-items:center;gap:7px;color:#19735b;border:1px solid #b8e6d6;background:#eaf9f3;padding:9px 12px;border-radius:25px;font-size:11px;font-weight:750;white-space:nowrap}
+.green-dot{background:#28a97f;width:7px;height:7px;border-radius:50%}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;position:sticky;top:18px;box-shadow:0 8px 24px #12344b09}
+.side h2{font-size:10px;letter-spacing:.13em;color:#82919c;margin:7px 10px 12px}
+.nav{display:flex;align-items:center;gap:12px;padding:13px 11px;width:100%;text-align:left;border:0;border-radius:10px;background:transparent;color:#546e7e;transition:background .15s}
+.nav.active{background:#e8f5f5;color:#086e79}
+.nav:hover{background:#eef4f6}
+.nav-num{font-size:12px;font-weight:800;color:#8b9cac;width:19px}
+.nav.active .nav-num{color:#0b858d}
+.nav b{display:block;font-size:12px}
+.nav small{display:block;font-size:10px;margin-top:4px;color:#8799a4}
+.sidebar-note{border-top:1px solid #e6edef;margin:15px 5px 5px;padding:16px 5px 3px;font-size:11px;line-height:1.6;color:#7a8d98}
+.content{min-width:0}
+.hero{min-height:260px;background:linear-gradient(110deg,#0c2a41 0%,#104f66 63%,#0c918c 100%);border-radius:19px;color:#fff;padding:34px 36px;display:flex;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #ffffff25;border-radius:50%;right:-105px;top:-100px;box-shadow:0 0 0 50px #ffffff06,0 0 0 100px #ffffff06;pointer-events:none}
+.hero h2{font-size:clamp(27px,3.5vw,39px);letter-spacing:-.035em;margin:18px 0 8px;line-height:1.14}
+.hero p{max-width:480px;color:#d1e8e9;line-height:1.65;font-size:13px;margin:0}
+.hero-inner{position:relative;z-index:1;align-self:center}
+.hero-meta{font-weight:750;font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#b8e3e0}
+.hero-count{font-size:clamp(40px,5vw,57px);font-weight:800;letter-spacing:-.06em}
+.hero-count-label{font-size:11px;color:#bfe8e5}
+.hero-count-wrap{position:relative;z-index:1;text-align:right;min-width:140px;align-self:center}
+.panel{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:25px 27px;box-shadow:0 8px 24px #12344b08;overflow:hidden}
+.panel-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}
+.panel h3{font-size:17px;letter-spacing:-.02em;margin:0}
+.panel-title span{font-size:11px;color:#8494a0}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:#e9f8f2;color:#17775f;border:1px solid #c7e9d8;padding:7px 10px;font-size:10px;font-weight:700;border-radius:99px}
+.showcase{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(245px,.9fr);gap:25px;align-items:center}
+.copyline{display:flex;align-items:stretch;justify-content:space-between;gap:10px;padding:13px 14px;background:#f3f7f8;border-radius:11px;border:1px solid #e6ecef}
+.copyline code{font-size:12px;overflow-wrap:anywhere;line-height:1.65;color:#345e6c}
+.copyline button{align-self:center;background:#fff;border:1px solid #d2e3e7;color:#216376;border-radius:8px;padding:8px 11px;white-space:nowrap;font-size:11px;font-weight:700}
+.smalllabel{font-size:11px;color:var(--muted);font-weight:650;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:21px 0}
+.metric{border:1px solid var(--line);border-radius:13px;padding:17px 16px;background:#fbfdfe}
+.metric strong{font-size:23px;letter-spacing:-.04em;display:block;margin:6px 0}
+.metric small{font-size:10px;color:#768b97;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#098f92;color:white;border:1px solid #098f92;padding:12px 17px;border-radius:10px;font-size:12px;font-weight:750;transition:all .12s}
+.btn:hover{background:#08757e}
+.btn.ghost{background:white;color:#236577;border-color:#ccdde3}
+.btn.ghost:hover{background:#f2f8f9}
+.info{font-size:12px;line-height:1.7;color:#607684;margin-top:18px}
+.info strong{color:#36556b}
+.art{position:relative;min-height:240px;background:#eef7f6;border-radius:17px;display:grid;place-items:center;overflow:hidden}
+.art img{width:90%;max-width:250px;border-radius:13px;box-shadow:0 14px 32px #183a422b}
+.art.points{background:linear-gradient(140deg,#e5faf9,#fdf8ed)}
+.coin{width:170px;height:170px;border-radius:50%;background:linear-gradient(145deg,#f7d78b,#ecab49);border:11px solid #f9eac1;box-shadow:0 15px 30px #99814930;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#735016}
+.coin span{font-size:27px;font-weight:900;letter-spacing:-.05em}.coin small{font-size:11px;font-weight:700;letter-spacing:.15em}
+.art.cnft{background:linear-gradient(145deg,#e8f5ff,#e9fbf4)}
+.art.action{background:linear-gradient(145deg,#f2f6ff,#e4f8f3)}
+.passes{display:flex;gap:12px;align-items:center}
+.pass{width:94px;height:125px;background:#fff;border:2px solid #c8e1e3;box-shadow:0 12px 25px #163e4a15;border-radius:13px;transform:rotate(-13deg);display:grid;place-items:center;font-size:42px}
+.pass:nth-child(2){transform:rotate(6deg);background:#c5f1e8;color:#0c6d70}
+.pass:nth-child(3){transform:rotate(17deg)}
+.action-flow{display:grid;gap:10px;width:87%;max-width:270px}
+.action-flow div{background:#fff;padding:13px 16px;border-radius:11px;border:1px solid #dbe8ed;box-shadow:0 6px 15px #1a486b0c;display:flex;gap:12px;align-items:center;font-size:12px;font-weight:750}
+.action-flow b{color:#039196;font-size:10px}
+.action-flow div:last-child{background:#dff7e9}
+.transfer{padding:7px 0}
+.progress{display:flex;height:18px;border-radius:15px;overflow:hidden;background:#edf2f5;margin:20px 0 7px}
+.progress span:first-child{background:#0d8995;width:75%}.progress span:last-child{background:#f0b35c;width:25%}
+.legend{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#5f7b88}
+.legend b{color:#244759}
+details{border-top:1px solid var(--line);margin-top:24px;padding-top:19px}
+summary{font-size:12px;font-weight:750;cursor:pointer;color:#225a6c;list-style-position:inside}
+details p{font-size:11px;color:#687b87;overflow-wrap:anywhere;line-height:1.7}
+footer{padding:30px 10px 15px;font-size:11px;color:#78909b;text-align:center;line-height:1.8}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.side{position:static}.navs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.nav{padding:12px 9px}.nav small{display:none}.intro{align-items:start}.side h2,.sidebar-note{display:none}}
+@media(max-width:700px){main{padding:20px 14px 45px}.top{padding:15px 16px}.toplink{display:none}.intro{display:block}.status{margin:12px 0 0}.navs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:24px;min-height:230px}.hero-count-wrap{min-width:83px}.hero-count{font-size:36px}.panel{padding:19px}.showcase{grid-template-columns:1fr}.art{min-height:210px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .metric:last-child{grid-column:1/-1}.copyline{flex-direction:column}.copyline button{align-self:start}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark">✈</div><div>SOMOS VIAJEROS MEX <span style="display:block;opacity:.56;letter-spacing:.16em;font-size:9px;margin-top:3px">SOLANA WORKSHOP WEEK · PROYECTOS</span></div></div><a class="toplink" href="/">Registro de ventas Advanced ↗</a></div></header>
+<main>
+<section class="intro">
+ <div><div class="eyebrow">Mis proyectos · Solana Devnet</div><h1>Experiencias creadas en blockchain</h1><p class="desc">Una muestra de los ejercicios desarrollados durante Solana Workshop Week. Cada proyecto tiene sus propios resultados y comprobantes en Devnet.</p></div>
+ <div class="status"><span class="green-dot"></span>4 proyectos con evidencias</div>
+</section>
+<div class="layout">
+ <aside class="side"><h2>EXPLORAR PROYECTOS</h2><nav class="navs" id="navs" aria-label="Proyectos"></nav><p class="sidebar-note">Son prototipos educativos. Los puntos, reconocimientos y ventas son de práctica; no tienen valor comercial.</p></aside>
+ <div class="content" id="content" aria-live="polite"></div>
+</div>
+<footer>Diego Arcos · Somos Viajeros Mex · Pruebas en Solana Devnet · 2026<br>Los enlaces a Explorer y GitHub permiten revisar las evidencias públicas.</footer>
+</main>
+<script>
+const projects=[{"id":"puntos","step":"02","title":"Viajeros Points","subtitle":"Programa de recompensas · SPL Token","tech":"Tokens SPL","symbol":"VPOINT","big":"100","bigLabel":"puntos emitidos","description":"Una prueba de puntos de viaje emitidos y transferidos en Solana Devnet. No representan dinero ni están vinculados automáticamente a compras.","pills":["Mint creado","Transferencia comprobada"],"idLabel":"Mint del token","idValue":"DZQxZZUkBE4gaw9Ukj5MkqHMG1p9r1fZnk4hBWzpYegv","explorer":"https://explorer.solana.com/address/DZQxZZUkBE4gaw9Ukj5MkqHMG1p9r1fZnk4hBWzpYegv?cluster=devnet","txLink":"https://explorer.solana.com/tx/5bmwQCihhu81zRhuqHxVCZQKudSd29qPGV4Gbc6eiCaPwh2g6aK6XUrZpbXWqaixwVRG8o1yD7A1AaK4NVX8RJAg?cluster=devnet","txLabel":"Ver transferencia","source":"workshops/viajeros-points-spl","visual":"points","extras":{"emitidos":100,"origen":75,"destino":25,"decimales":0,"recipient":"9S8pnBbBwr8k5X4wDA6AowcJCcp48LYh92r8cr2wrEPZ"}},{"id":"pasaporte","step":"03","title":"Pasaporte Viajero","subtitle":"Primera Escapada · Metaplex Core","tech":"NFT Metaplex Core","symbol":"PVMEX","big":"1","bigLabel":"NFT creado","description":"Un reconocimiento digital de práctica para Somos Viajeros Mex. La emisión quedó registrada en Solana Devnet; no representa una reserva ni un pase comercial.","pills":["NFT creado","Transacción finalizada"],"idLabel":"Dirección del NFT","idValue":"BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw","explorer":"https://core.metaplex.com/explorer/BWC5R68AgrYxBzo9zXRjeXEpvdFtcJnAxupyNx5NfVFw?env=devnet","txLink":"https://explorer.solana.com/tx/2r5yWvfmz7HtnmTKPTG7Yk34RWdZLo3WZ2Qt3JdMEc5twEuFt6F4ShXeKa3Ut4nDcDuBBRY2eNq7pXPAfrVVJ8kc?cluster=devnet","txLabel":"Ver transacción","source":"workshops/pasaporte-viajero-nft","visual":"nft","extras":{"owner":"Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD","metadata":"https://raw.githubusercontent.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/main/workshops/pasaporte-viajero-nft/metadata/metadata.json"}},{"id":"sellos","step":"04","title":"Sellos Viajeros","subtitle":"Reconocimiento comprimido · Bubblegum V2","tech":"cNFT Bubblegum V2","symbol":"SVIAJE","big":"1 / 8","bigLabel":"hojas usadas del árbol","description":"Una emisión de NFT comprimido mediante Bubblegum V2. El árbol, el Asset ID, el propietario y la metadata se comprobaron en Devnet con DAS.","pills":["Árbol creado","DAS verificado"],"idLabel":"Asset ID del cNFT","idValue":"DgunmNaK9tNx4USSkTaRDU235bMQLiMxcK6MiKUJV1g","explorer":"https://explorer.solana.com/address/9236YZGpJ2Rtnkhfg4wZNxLaKNCQ4Fwem2rt5khYeAdZ?cluster=devnet","txLink":"https://explorer.solana.com/tx/5KRWcsQuJa4yzckSvPveWQ2nNt4btspA6JS659Fn5rPZw6vfRHpiRgz9QrdFvPUotqLRc42iVx2RXc9W7cuFpP7Z?cluster=devnet","txLabel":"Ver emisión","source":"workshops/sellos-viajeros-cnft","visual":"cnft","extras":{"tree":"9236YZGpJ2Rtnkhfg4wZNxLaKNCQ4Fwem2rt5khYeAdZ","leaf":0,"capacity":8,"owner":"Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD"}},{"id":"blink","step":"05","title":"Viajes Blink Demo","subtitle":"Venta rápida · Solana Actions","tech":"Solana Actions y Blinks","symbol":"BLINK","big":"150","bigLabel":"unidades de prueba","description":"Una API que describe una venta con GET, prepara una transacción con POST y permite que la wallet autorizada la firme. La venta B0001 ya quedó confirmada en Devnet.","pills":["GET y POST probados","Venta confirmada"],"idLabel":"PDA de la venta","idValue":"5wZtfa5oYThqH2cdUxijAUYKPvD38mGymc1zdeLsAiLU","explorer":"https://explorer.solana.com/tx/2i3KKctEdA2M4upfnUSsEu4ZbzBsw5FGAEgQLJrnPyY4J27rVXafr3XBrotSonxvnN1rULN9mixNfM3tYHNySSoD?cluster=devnet","txLink":"https://explorer.solana.com/tx/2i3KKctEdA2M4upfnUSsEu4ZbzBsw5FGAEgQLJrnPyY4J27rVXafr3XBrotSonxvnN1rULN9mixNfM3tYHNySSoD?cluster=devnet","txLabel":"Ver venta registrada","source":"workshops/venta-rapida-blink","visual":"action","extras":{"sku":"B0001","programId":"H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe","firm":"2i3KKctEdA2M4upfnUSsEu4ZbzBsw5FGAEgQLJrnPyY4J27rVXafr3XBrotSonxvnN1rULN9mixNfM3tYHNySSoD"}}];
+const assetImage="https://raw.githubusercontent.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/main/workshops/pasaporte-viajero-nft/assets/pasaporte-viajero.svg";
+const repoBase='https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/';
+const nav=document.getElementById('navs'),content=document.getElementById('content');
+const el=(name,cls,txt)=>{const n=document.createElement(name);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+const short=(s)=>s.slice(0,7)+'…'+s.slice(-7);
+const safe=(s)=>String(s??'');
+const add=(parent,child)=>{parent.appendChild(child);return child};
+function actionBtn(label,url,secondary){
+ const a=el('a','btn'+(secondary?' ghost':''),label+' ↗');
+ a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function makeVisual(p){
+ const box=el('div','art '+(p.visual==='points'?'points':p.visual==='cnft'?'cnft':p.visual==='action'?'action':''));
+ if(p.visual==='points'){
+  const coin=add(box,el('div','coin'));add(coin,el('span','',p.symbol));add(coin,el('small','','SPL TOKEN'));
+ }else if(p.visual==='nft'){
+  const img=add(box,el('img'));img.src=assetImage;img.alt='Ilustración del NFT Pasaporte Viajero de Somos Viajeros Mex';img.loading='lazy';
+ }else if(p.visual==='cnft'){
+  const passes=add(box,el('div','passes'));for(const ico of ['✈','✓','✦'])add(passes,el('div','pass',ico));
+ }else{
+  const flow=add(box,el('div','action-flow'));
+  for(const [n,t] of [['01','GET · Describir venta'],['02','POST · Preparar'],['03','✓ Venta en Devnet']]){
+   const line=add(flow,el('div'));add(line,el('b','',n));add(line,el('span','',t));
+  }
+ }
+ return box;
+}
+function metric(name,value,caption) {
+ const n=el('div','metric');
+ add(n,el('small','',name));add(n,el('strong','',safe(value)));add(n,el('small','',caption??''));return n;
+}
+function show(id){
+ const p=projects.find(x=>x.id===id)||projects[0];
+ const validId=p.id;
+ if(location.hash!=='#'+validId)history.replaceState(null,'','#'+validId);
+ nav.replaceChildren();content.replaceChildren();
+ for(const item of projects){
+  const b=el('button','nav'+(item.id===p.id?' active':''));b.type='button';b.setAttribute('aria-current',item.id===p.id?'page':'false');
+  add(b,el('span','nav-num',item.step));
+  const text=add(b,el('span'));add(text,el('b','',item.title));add(text,el('small','',item.tech));b.onclick=()=>{location.hash=item.id;};add(nav,b);
+ }
+ const hero=add(content,el('section','hero'));
+ const hinner=add(hero,el('div','hero-inner'));
+ add(hinner,el('div','hero-meta','Taller '+p.step+' · '+p.tech));
+ add(hinner,el('h2','',p.title));
+ add(hinner,el('p','',p.subtitle));
+ const val=add(hero,el('div','hero-count-wrap'));add(val,el('div','hero-count',p.big));add(val,el('div','hero-count-label',p.bigLabel));
+ const overview=add(content,el('section','panel'));
+ const title=add(overview,el('div','panel-title'));add(title,el('h3','','Así funciona'));add(title,el('span','','Registro de prueba'));
+ const showcase=add(overview,el('div','showcase'));
+ const descr=add(showcase,el('div'));add(descr,el('p','desc',p.description));
+ const badges=add(descr,el('div','badges'));badges.style.marginTop='18px';
+ for(const text of p.pills)add(badges,el('span','badge','✓ '+text));
+ add(showcase,makeVisual(p));
+ if(p.visual==='points'){
+  const m=add(overview,el('div','cards'));
+  add(m,metric('Emitidos',p.extras.emitidos,'VPOINT sin decimales'));
+  add(m,metric('Wallet emisora',p.extras.origen,'Puntos restantes'));
+  add(m,metric('Wallet receptora',p.extras.destino,'Puntos transferidos'));
+  const t=add(overview,el('div','transfer'));const bar=add(t,el('div','progress'));bar.append(el('span'),el('span'));const l=add(t,el('div','legend'));add(l,el('span','','● 75% wallet emisora'));add(l,el('span','','● 25% wallet receptora'));
+ } else if(p.visual==='cnft'){
+  const m=add(overview,el('div','cards'));
+  add(m,metric('Árbol Merkle',p.extras.capacity,'Capacidad de hojas'));
+  add(m,metric('NFTs emitidos',1,'Primera hoja del árbol'));
+  add(m,metric('Validación DAS','Sí','Propietario y metadata'));
+ } else if(p.visual==='nft'){
+  const m=add(overview,el('div','cards'));
+  add(m,metric('NFT emitido','1','Metaplex Core'));
+  add(m,metric('Red','Devnet','Sin valor monetario'));
+  add(m,metric('Estado','Confirmado','Verificable en Explorer'));
+ } else {
+  const m=add(overview,el('div','cards'));
+  add(m,metric('Action GET','OK','Descripción de la operación'));
+  add(m,metric('Action POST','OK','Transacción preparada'));
+  add(m,metric('Venta B0001','150','Unidades registradas'));
+ }
+ const proof=add(content,el('section','panel'));
+ const head=add(proof,el('div','panel-title'));add(head,el('h3','','Comprobar el resultado'));add(head,el('span','','Solana Devnet'));
+ add(proof,el('div','smalllabel',p.idLabel));
+ const line=add(proof,el('div','copyline'));add(line,el('code','',p.idValue));
+ const copy=add(line,el('button','','Copiar dirección'));
+ copy.type='button';copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(p.idValue);copy.textContent='Copiada ✓';setTimeout(()=>{copy.textContent='Copiar dirección'},2000);}catch{copy.textContent='Selecciona la dirección para copiarla';}
+ };
+ const buttons=add(proof,el('div','actions'));
+ add(buttons,actionBtn(p.txLabel,p.txLink));
+ add(buttons,actionBtn('Código y documentación',repoBase+p.source,true));
+ if(p.explorer!==p.txLink)add(buttons,actionBtn('Ver activo o árbol',p.explorer,true));
+ if(p.visual==='action'){
+  const a=add(proof,el('p','info'));a.innerHTML='<strong>Prueba completa:</strong> GET y POST, firma de la autoridad y lectura de la venta on-chain. La aplicación web que permite explorar la Action funciona por separado en el puerto 8787 de Codespaces; todavía no incorpora firma de wallet en navegador.';
+ } else {
+  add(proof,el('p','info','Los identificadores, estados y enlaces corresponden a las evidencias publicadas del proyecto. La pantalla es una consulta visual; no crea nuevas transacciones ni solicita claves.'));
+ }
+ const details=add(proof,el('details'));add(details,el('summary','','Información técnica'));
+ if(p.visual==='points'){
+  add(details,el('p','','Dirección de destino: '+p.extras.recipient+'. Saldo emisora: '+p.extras.origen+'. Saldo destinatario: '+p.extras.destino+'. El símbolo VPOINT es la etiqueta del ejercicio, no metadata publicada on-chain.'));
+ }else if(p.visual==='nft'){
+  add(details,el('p','','Propietario: '+p.extras.owner+'. Metadata pública: '+p.extras.metadata));
+ }else if(p.visual==='cnft'){
+  add(details,el('p','','Árbol: '+p.extras.tree+'. Leaf index: '+p.extras.leaf+'. Propietario: '+p.extras.owner+'. La validación DAS se hizo con Helius en Devnet.'));
+ }else{
+  add(details,el('p','','SKU: '+p.extras.sku+'. Programa: '+p.extras.programId+'. Firma: '+p.extras.firm));
+ }
+}
+window.addEventListener('hashchange',()=>show(location.hash.replace('#','')));
+show(location.hash.replace('#',''));
+</script>
+</body>
+</html>
