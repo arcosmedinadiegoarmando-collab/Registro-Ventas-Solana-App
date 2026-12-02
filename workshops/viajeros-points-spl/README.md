@@ -1,6 +1,6 @@
 # Viajeros Points — token SPL de prueba
 
-**Evidencias técnicas y capturas:** [revisar comprobantes y relación de imágenes](./evidencias/README.md). Las transacciones y resultados JSON ya son públicos; las capturas adicionales se incorporan a GitHub al subir los archivos PNG reales indicados en esa carpeta.
+**Evidencias técnicas y capturas:** [revisar comprobantes y relación de imágenes](./evidencias/README.md). Los comprobantes JSON, las transacciones y las capturas visuales ya están publicados en GitHub.
 
 
 **Solana Workshop Week 2026 · Taller 2: Tokens SPL**
@@ -8,6 +8,14 @@
 Autor: Diego Armando Arcos Medina.
 
 Este ejercicio demuestra cómo crear un token SPL, emitir 100 unidades y transferir 25 a una segunda wallet de práctica en **Solana Devnet**. El concepto está inspirado en puntos de recompensas para viajes, pero **todavía no está conectado automáticamente** al registro de compras. No hay valor monetario ni cashback efectivo.
+
+## Capturas del proyecto
+
+**Interfaz de Viajeros Points: 100 puntos de práctica emitidos en Solana Devnet.**
+
+![Interfaz de Viajeros Points: 100 puntos de práctica emitidos en Solana Devnet.](./evidencias/01_interfaz_viajeros_points.png)
+
+[Ver todas las evidencias técnicas del proyecto](./evidencias/README.md).
 
 ## Interfaz visual del proyecto
 
