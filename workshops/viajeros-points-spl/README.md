@@ -6,6 +6,12 @@ Autor: Diego Armando Arcos Medina.
 
 Este ejercicio demuestra cómo crear un token SPL, emitir 100 unidades y transferir 25 a una segunda wallet de práctica en **Solana Devnet**. El concepto está inspirado en puntos de recompensas para viajes, pero **todavía no está conectado automáticamente** al registro de compras. No hay valor monetario ni cashback efectivo.
 
+## Interfaz visual del proyecto
+
+Este ejercicio también cuenta con una [pantalla de presentación visual](../../public/proyectos/index.html) dentro de la galería Solana de Somos Viajeros Mex. La vista correspondiente al proyecto se selecciona en el menú o desde la ruta `/proyectos/index.html#puntos` al ejecutar la aplicación principal en Codespaces (puerto 5173).
+
+La página permite explorar sus resultados y abrir pruebas en Solana Explorer. **Es una interfaz de consulta, no una aplicación que emita nuevos activos o firme transacciones.**
+
 ## Qué se comprueba
 
 - Creación de un Mint (token SPL clásico) con 0 decimales.
