@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { consultarRegistro } from './consulta.mjs';
 
 const PORT = Number(process.env.PORT || 8788);
@@ -83,7 +83,27 @@ async function responderIA(pregunta) {
     role: 'tool', tool_call_id: call.id, content: JSON.stringify(datos)
   });
   const segunda = await pedirModelo(messages, 'none');
-  return { respuesta: validarSalidaIA(segunda.content), datos, herramientaUsada: true, modo: 'IA + Solana RPC', modelo: MODEL };
+  const respuesta = validarSalidaIA(segunda.content);
+  const evidencia = {
+    proyecto: 'Asistente Viajero Solana',
+    taller: 'Solana Agent e IA aplicada',
+    modo: 'Modelo de IA con llamada a herramienta',
+    modelo: MODEL,
+    herramienta: 'consultar_registro_ventas_sol',
+    herramientaInvocada: true,
+    red: 'devnet',
+    programa: datos.programa,
+    negocio: datos.negocio,
+    clientes: datos.numeroClientes,
+    ventas: datos.totalVentas,
+    totalUnidadesDePrueba: datos.montoTotal,
+    fechaUTC: new Date().toISOString(),
+    nota: 'La respuesta se obtuvo con un proveedor de IA y datos consultados por RPC. No se guardan claves, prompts ni wallets privadas.'
+  };
+  // Guardamos evidencia solo después de que la IA responda y la herramienta se invoque.
+  await mkdir(new URL('../evidencias/', import.meta.url), { recursive: true });
+  await writeFile(new URL('../evidencias/resultado-ia.json', import.meta.url), JSON.stringify(evidencia, null, 2) + '\n');
+  return { respuesta, datos, herramientaUsada: true, modo: 'IA + Solana RPC', modelo: MODEL };
 }
 const server = createServer(async (req, res) => {
   try {
