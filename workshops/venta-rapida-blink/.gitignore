@@ -1,0 +1,4 @@
+node_modules/
+.env
+.privado/
+.DS_Store
