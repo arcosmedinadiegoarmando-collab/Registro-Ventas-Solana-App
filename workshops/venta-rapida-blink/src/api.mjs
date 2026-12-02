@@ -120,6 +120,13 @@ export function crearServidor() {
   <div id="resultado" role="status" aria-live="polite"></div>
   <p class="note"><strong>¿Por qué no hay botón para pagar?</strong> La API ya preparó y verificó una venta en Devnet mediante una wallet de práctica desde Codespaces. Esta página permite consultar las Actions; todavía no conecta ni solicita firmas desde una wallet del navegador.</p>
  </section>
+ <section class="card" style="border-left:4px solid #10a08c">
+  <span class="eyebrow">Resultado de la prueba</span>
+  <h2>Venta B0001 confirmada en Devnet</h2>
+  <p class="muted">Reserva de viaje de prueba · 150 unidades · operación de demostración, sin pago real.</p>
+  <p><a href="https://explorer.solana.com/tx/2i3KKctEdA2M4upfnUSsEu4ZbzBsw5FGAEgQLJrnPyY4J27rVXafr3XBrotSonxvnN1rULN9mixNfM3tYHNySSoD?cluster=devnet" target="_blank" rel="noopener noreferrer" style="color:#087b80;font-weight:750">Ver transacción confirmada en Solana Explorer ↗</a></p>
+  <p class="note">En esta prueba, GET y POST prepararon la transacción y la wallet de práctica del propietario la firmó desde Codespaces. Esta página todavía no realiza firmas desde el navegador.</p>
+ </section>
  <section class="card technical">
   <strong>Para revisión técnica</strong>
   <p>Las rutas de la API devuelven datos JSON, no páginas visuales. Es el comportamiento correcto de una Solana Action.</p>
