@@ -2,6 +2,23 @@
 
 **Estado: pruebas técnicas completadas en Solana Devnet y con un modelo de IA real.** No equivale a una certificación aprobada por WayLearn: la revisión y el resultado final corresponden al evaluador.
 
+
+## Capturas publicadas (vista previa)
+
+Las siguientes imágenes son capturas de las pruebas y de la interfaz de este proyecto. Se encuentran publicadas en este repositorio; puedes abrir cada PNG o consultarlo aquí mismo.
+
+**Consulta de clientes y ventas desde Solana Devnet.**
+
+![Consulta de clientes y ventas desde Solana Devnet.](./01_consulta_rpc_devnet.png)
+
+**Interfaz de conversación del asistente.**
+
+![Interfaz de conversación del asistente.](./02_chat_interfaz.png)
+
+**Respuesta del modelo de IA usando la herramienta de Solana.**
+
+![Respuesta del modelo de IA usando la herramienta de Solana.](./03_respuesta_ia_herramienta.png)
+
 ## Pruebas realizadas
 
 | Prueba | Resultado | Comprobante |
@@ -22,7 +39,7 @@ El negocio de prueba es **Viajes Blink Demo**, en Solana Devnet. El programa con
 
 Ningún archivo de evidencia incluye claves privadas ni API Keys. El proyecto y sus instrucciones están en el [README principal del Taller 1](../README.md).
 
-## Capturas para incorporar en GitHub
+## Inventario de imágenes y archivos
 
 Además de los comprobantes on-chain ya publicados, se seleccionaron estas **capturas originales de la ejecución y la interfaz** para facilitar la revisión del Taller 1 — Solana Agent e IA:
 
@@ -32,8 +49,8 @@ Además de los comprobantes on-chain ya publicados, se seleccionaron estas **cap
 | `02_chat_interfaz.png` | Interfaz de chat conectada al negocio de prueba. |
 | `03_respuesta_ia_herramienta.png` | Respuesta real del modelo de IA utilizando la herramienta de Solana. |
 
-**Estado de estas imágenes:** las capturas se prepararon en un paquete ZIP fuera de GitHub; **todavía necesitan subirse a esta carpeta**. Por eso esta sección enumera sus nombres, pero no muestra enlaces rotos ni afirma que las imágenes ya estén publicadas.
+**Estado de estas imágenes:** todos los PNG listados para este taller ya están publicados en esta carpeta y se muestran arriba.
 
-Para incorporarlas: entra en [esta carpeta de evidencias en la rama main](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/asistente-viajero-solana/evidencias), selecciona **Add file → Upload files**, carga los PNG de este taller y confirma con **Commit changes** en la rama `main`. Después pueden insertarse como imágenes en este README con la sintaxis `![Descripción](./nombre-del-archivo.png)`.
+Los archivos también se pueden descargar individualmente desde la carpeta de evidencias.
 
 No subas capturas con API Keys, frases de recuperación, wallets privadas ni datos personales reales. La evidencia técnica principal se conserva en los archivos JSON y en las transacciones de Solana Explorer.
