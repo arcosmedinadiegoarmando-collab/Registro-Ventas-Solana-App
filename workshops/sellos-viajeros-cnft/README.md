@@ -13,7 +13,7 @@ Separamos el ejercicio en tres comprobaciones para no confundir una transacción
 2. Emitir un cNFT usando la hoja 0 y guardar su Asset ID.
 3. Verificar la transacción, el árbol y, con una API DAS compatible, nombre y propietario del cNFT.
 
-**No hemos ejecutado aún la emisión de este workshop.** No utilices los identificadores del NFT del Taller 3 como si fueran la nueva dirección comprimida.
+**Emisión y validación realizadas el 1 de diciembre de 2026.** Se creó el árbol, se emitió el cNFT y se verificaron los datos en DAS de Helius. El activo del Taller 4 es distinto del NFT de Metaplex Core del Taller 3.
 
 ## Ejecutar desde Codespaces
 
@@ -68,10 +68,10 @@ El script valida el Asset ID mediante `getAsset`, el propietario, el nombre, la 
 
 - **Repositorio:** <https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App>
 - **Proyecto:** <https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/sellos-viajeros-cnft>
-- **Dirección Devnet:** Asset ID del cNFT, que solo conoceremos al emitirlo; para más contexto consulta `evidencias/resultado.json` cuando exista.
+- **Dirección Devnet (Asset ID cNFT):** `DgunmNaK9tNx4USSkTaRDU235bMQLiMxcK6MiKUJV1g`. Ver [`evidencias/resultado.json`](./evidencias/resultado.json) y [los resultados de verificación](./evidencias/README.md).
 - **Formulario de WayLearn:** <https://airtable.com/appqcPkgPHDB6fyz7/pag7ZGotnrKpFosfc/form>
 
-**Límite de certificación:** el plazo anunciado terminó el 29 de noviembre de 2026. La entrega fuera de plazo podría no ser aceptada; el envío no equivale a aprobación.
+**Plazo de certificación:** WayLearn comunicó una ampliación hasta el **1 de diciembre de 2026 a las 11:59 p. m. CDMX**. El envío no equivale a aprobación.
 
 ## Fuentes
 
