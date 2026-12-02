@@ -1,11 +1,23 @@
 # Venta Rápida — Solana Actions y Blinks
 
-**Evidencias técnicas y capturas:** [revisar comprobantes y relación de imágenes](./evidencias/README.md). Las transacciones y resultados JSON ya son públicos; las capturas adicionales se incorporan a GitHub al subir los archivos PNG reales indicados en esa carpeta.
+**Evidencias técnicas y capturas:** [revisar comprobantes y relación de imágenes](./evidencias/README.md). Los comprobantes JSON, las transacciones y las capturas visuales ya están publicados en GitHub.
 
 
 **Solana Workshop Week — Taller 5**  
 **Autor:** Diego Armando Arcos Medina  
 **Red:** Solana Devnet
+
+## Capturas del proyecto
+
+**Interfaz web de la Action Venta Rápida, abierta en Codespaces.**
+
+![Interfaz web de la Action Venta Rápida, abierta en Codespaces.](./evidencias/01_interfaz_venta_rapida.png)
+
+**Vista del Taller 5 en la galería de proyectos.**
+
+![Vista del Taller 5 en la galería de proyectos.](./evidencias/02_galeria_blink.png)
+
+[Ver todas las evidencias técnicas del proyecto](./evidencias/README.md).
 
 ## Interfaz visual del proyecto
 
