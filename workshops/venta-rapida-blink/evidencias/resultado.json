@@ -1,0 +1,22 @@
+{
+  "proyecto": "Venta Rapida - Solana Actions y Blinks",
+  "taller": "Taller 5",
+  "red": "devnet",
+  "negocio": "Viajes Blink Demo",
+  "programId": "H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe",
+  "owner": "Bxda4hrp6sKeSWmxUZEW7V8GRnyJwbHLcfBJf22ajNGD",
+  "sku": "B0001",
+  "descripcion": "Reserva de viaje de prueba",
+  "monto": 150,
+  "ventaPda": "5wZtfa5oYThqH2cdUxijAUYKPvD38mGymc1zdeLsAiLU",
+  "firma": "2i3KKctEdA2M4upfnUSsEu4ZbzBsw5FGAEgQLJrnPyY4J27rVXafr3XBrotSonxvnN1rULN9mixNfM3tYHNySSoD",
+  "explorer": "https://explorer.solana.com/tx/2i3KKctEdA2M4upfnUSsEu4ZbzBsw5FGAEgQLJrnPyY4J27rVXafr3XBrotSonxvnN1rULN9mixNfM3tYHNySSoD?cluster=devnet",
+  "fechaUTC": "2026-12-02T02:53:06.870Z",
+  "metodos": {
+    "GET": "OK",
+    "POST": "OK",
+    "firmaWallet": "OK",
+    "lecturaOnChain": "OK"
+  },
+  "nota": "Venta demostrativa de 150 unidades, sin cobro real. API local probada; la URL pública requiere desplegar el servidor."
+}
