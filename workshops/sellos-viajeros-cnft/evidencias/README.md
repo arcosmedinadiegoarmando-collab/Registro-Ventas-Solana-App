@@ -1,6 +1,19 @@
 # Evidencias — Sellos Viajeros cNFT (Taller 4)
 
-**Estado: árbol creado y cNFT emitido en Solana Devnet.** La transacción de emisión se consultó desde Codespaces y apareció como **finalized**. También se comprobó que el árbol registra una emisión y que el Asset ID se deriva correctamente. **Verificación DAS completada el 1 de diciembre de 2026:** Helius devolvió el nombre, propietario y URI de metadata esperados y confirmó `compressed: true`. El verificador imprimió «VERIFICACIÓN APROBADA». La captura de terminal se conserva en la conversación; aún falta subir el PNG al repositorio.
+**Estado: árbol creado y cNFT emitido en Solana Devnet.** La transacción de emisión se consultó desde Codespaces y apareció como **finalized**. También se comprobó que el árbol registra una emisión y que el Asset ID se deriva correctamente. **Verificación DAS completada el 1 de diciembre de 2026:** Helius devolvió el nombre, propietario y URI de metadata esperados y confirmó `compressed: true`. El verificador imprimió «VERIFICACIÓN APROBADA». Las capturas de la verificación DAS y de la interfaz ya están publicadas en esta carpeta.
+
+
+## Capturas publicadas (vista previa)
+
+Las siguientes imágenes son capturas de las pruebas y de la interfaz de este proyecto. Se encuentran publicadas en este repositorio; puedes abrir cada PNG o consultarlo aquí mismo.
+
+**Validación DAS de Sellos Viajeros en Devnet.**
+
+![Validación DAS de Sellos Viajeros en Devnet.](./01_verificacion_das.png)
+
+**Presentación visual de Sellos Viajeros.**
+
+![Presentación visual de Sellos Viajeros.](./02_interfaz_sellos.png)
 
 ## Resultados reales
 
@@ -22,7 +35,7 @@ La consulta `getAsset` se completó mediante un endpoint DAS de Helius Devnet. S
 
 **No publiques** la URL del endpoint si incluye una clave API, ni el contenido de las carpetas `.privado/`.
 
-## Capturas para incorporar en GitHub
+## Inventario de imágenes y archivos
 
 Además de los comprobantes on-chain ya publicados, se seleccionaron estas **capturas originales de la ejecución y la interfaz** para facilitar la revisión del Taller 4 — Bubblegum V2:
 
@@ -31,8 +44,8 @@ Además de los comprobantes on-chain ya publicados, se seleccionaron estas **cap
 | `01_verificacion_das.png` | Verificación DAS de nombre, propietario, metadata y compresión. |
 | `02_interfaz_sellos.png` | Presentación visual de Sellos Viajeros. |
 
-**Estado de estas imágenes:** las capturas se prepararon en un paquete ZIP fuera de GitHub; **todavía necesitan subirse a esta carpeta**. Por eso esta sección enumera sus nombres, pero no muestra enlaces rotos ni afirma que las imágenes ya estén publicadas.
+**Estado de estas imágenes:** todos los PNG listados para este taller ya están publicados en esta carpeta y se muestran arriba.
 
-Para incorporarlas: entra en [esta carpeta de evidencias en la rama main](https://github.com/arcosmedinadiegoarmando-collab/Registro-Ventas-Solana-App/tree/main/workshops/sellos-viajeros-cnft/evidencias), selecciona **Add file → Upload files**, carga los PNG de este taller y confirma con **Commit changes** en la rama `main`. Después pueden insertarse como imágenes en este README con la sintaxis `![Descripción](./nombre-del-archivo.png)`.
+Los archivos también se pueden descargar individualmente desde la carpeta de evidencias.
 
 No subas capturas con API Keys, frases de recuperación, wallets privadas ni datos personales reales. La evidencia técnica principal se conserva en los archivos JSON y en las transacciones de Solana Explorer.
