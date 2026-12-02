@@ -81,14 +81,14 @@ Guarda capturas sin claves API:
 2. Interfaz visual en puerto **8788**, con clientes y ventas reales.
 3. Interfaz con **IA conectada** y una respuesta fundamentada en los datos de Devnet; debajo debe mostrar `IA + herramienta consultar_registro_ventas_sol`.
 
-No declares terminada la integración de IA sin esa tercera comprobación.
+**La tercera comprobación ya se realizó:** la respuesta correcta del modelo se muestra en las capturas de prueba, y la ejecución registró `herramientaInvocada: true` en la evidencia de IA.
 
 Después de obtener las verificaciones, el proyecto guarda automáticamente **dos comprobantes sin claves secretas**:
 
 - `evidencias/resultado-rpc.json`: creado por `npm run agente:probar` cuando la lectura blockchain es correcta.
 - `evidencias/resultado-ia.json`: creado **solo después de que el modelo de IA invoque la herramienta y responda correctamente** desde la interfaz del puerto 8788.
 
-Publica ambos en GitHub cuando existan. En una terminal nueva ubicada en la carpeta del taller, ejecuta:
+**Ambos archivos ya están publicados en GitHub.** Si necesitas actualizar resultados con una prueba nueva, desde una terminal en la carpeta del taller ejecuta:
 
 ```bash
 git add evidencias/resultado-rpc.json evidencias/resultado-ia.json
@@ -105,4 +105,4 @@ Si uno de los archivos no existe, **no inventes ni fabriques la prueba**; revisa
 - [Programa consultado en Solana Explorer](https://explorer.solana.com/address/H5MRzA9kNFVDL7Fwdmaf5iHyXauhZBYgTqisHufYWuTe?cluster=devnet)
 - [Formulario WayLearn](https://airtable.com/appqcPkgPHDB6fyz7/pag7ZGotnrKpFosfc/form)
 
-**Estado de entrega:** código e interfaz web incluidos en GitHub, **pendientes de prueba en Codespaces y de conexión de un modelo de IA real**. La fecha límite ampliada comunicada por WayLearn fue el 1 de diciembre de 2026 a las 11:59 p. m. CDMX; recibir una entrega no garantiza certificación.
+**Estado técnico comprobado:** consulta RPC aprobada y modelo de IA real conectado con llamada a herramienta confirmada. Se publicaron los archivos [`resultado-rpc.json`](./evidencias/resultado-rpc.json) y [`resultado-ia.json`](./evidencias/resultado-ia.json). El primer saludo produjo HTTP 400, pero la pregunta sobre ventas fue respondida correctamente. **La evaluación de WayLearn sigue pendiente de su revisión; estas pruebas no equivalen a certificación otorgada.** La fecha límite ampliada comunicada por WayLearn fue el 1 de diciembre de 2026 a las 11:59 p. m. CDMX; recibir una entrega no garantiza certificación.
